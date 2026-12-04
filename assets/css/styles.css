@@ -1,0 +1,793 @@
+/* ==========================================================================
+   Culture Art Academy & Hope 4 Art Foundation — Editorial Design System
+   Lagos Contemporary Gallery Aesthetic
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-warm: #f2ebe0;
+  --bg-obsidian: #11100e;
+  --bg-charcoal: #1b1916;
+  --bg-charcoal-soft: #26231f;
+
+  --ink-primary: #181614;
+  --ink-secondary: #4e4840;
+  --ink-muted: #5f584e;
+  --ink-on-dark: #f7f3ec;
+  --ink-on-dark-muted: #b8afa2;
+
+  --accent-ochre: #e29e1d;
+  --accent-ochre-light: #f3c158;
+  --accent-terracotta: #a83b19;
+  --accent-emerald: #196b4b;
+  --accent-indigo: #1f3b63;
+
+  --border-subtle: rgba(24, 22, 20, 0.1);
+  --border-strong: rgba(24, 22, 20, 0.2);
+  --border-dark: rgba(247, 243, 236, 0.14);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 10px 35px -10px rgba(17, 16, 14, 0.1);
+  --shadow-elevated: 0 24px 60px -16px rgba(17, 16, 14, 0.2);
+  --shadow-glow-ochre: 0 12px 32px -8px rgba(226, 158, 29, 0.35);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset & Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Subtle archival canvas grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent-ochre);
+  color: var(--bg-obsidian);
+}
+
+/* Editorial Type Classes */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.eyebrow--gold {
+  color: var(--accent-ochre-light);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-ochre);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Navigation Header (Glassmorphic + Scroll-Aware)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 1rem 0;
+  transition: background-color 0.4s var(--ease-out-expo),
+              padding 0.4s var(--ease-out-expo),
+              box-shadow 0.4s var(--ease-out-expo),
+              border-color 0.4s var(--ease-out-expo);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(17, 16, 14, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 0.7rem 0;
+  border-bottom-color: rgba(247, 243, 236, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(247, 243, 236, 0.84);
+  transition: color 0.25s ease;
+  padding: 0.25rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent-ochre-light);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: #ffffff;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.6rem;
+  border: 1px solid transparent;
+  transition: transform 0.3s var(--ease-out-expo),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.3s var(--ease-out-expo),
+              color 0.25s ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  background: var(--accent-ochre);
+  color: var(--bg-obsidian);
+  box-shadow: var(--shadow-glow-ochre);
+}
+
+.btn-primary:hover {
+  background: var(--accent-ochre-light);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+}
+
+.btn-dark:hover {
+  background: #2b2722;
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-outline-dark:hover {
+  background: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  border-color: var(--bg-obsidian);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   Mobile Drawer Navigation
+   ========================================================================== */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(17, 16, 14, 0.97);
+  backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.75rem 2.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.35s var(--ease-out-expo),
+              transform 0.35s var(--ease-out-expo),
+              visibility 0s linear 0.35s;
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 0.35s var(--ease-out-expo),
+              transform 0.35s var(--ease-out-expo),
+              visibility 0s linear 0s;
+}
+
+/* ==========================================================================
+   Hero Showcase (Full-Bleed Museum Staging)
+   ========================================================================== */
+.hero-stage {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  overflow: hidden;
+  padding-top: 6rem;
+  padding-bottom: 4.5rem;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.4s ease, transform 8s ease-out;
+}
+
+.hero-slide.is-active {
+  opacity: 0.42;
+  transform: scale(1);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 75% 35%, rgba(226, 158, 29, 0.14) 0%, transparent 55%),
+    linear-gradient(105deg, rgba(14, 13, 11, 0.94) 0%, rgba(14, 13, 11, 0.72) 52%, rgba(14, 13, 11, 0.48) 100%),
+    linear-gradient(to top, rgba(14, 13, 11, 1) 0%, transparent 28%);
+}
+
+.hero-art-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+  background: var(--bg-charcoal);
+  transition: transform 0.6s var(--ease-out-expo), border-color 0.35s ease;
+}
+
+.hero-art-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(243, 193, 88, 0.55);
+}
+
+.hero-art-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.hero-art-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Marquee Cultural Ticker */
+.marquee-band {
+  background: var(--bg-charcoal);
+  color: var(--ink-on-dark-muted);
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  overflow: hidden;
+  padding: 0.95rem 0;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-ochre);
+  vertical-align: middle;
+  margin-left: 2.5rem;
+}
+
+/* ==========================================================================
+   Gallery & Artwork Cards (Museum Framing)
+   ========================================================================== */
+.artwork-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--bg-charcoal);
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.5s var(--ease-out-expo),
+              box-shadow 0.5s var(--ease-out-expo),
+              border-color 0.35s ease;
+}
+
+.artwork-frame:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(226, 158, 29, 0.45);
+}
+
+.artwork-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.artwork-frame:hover img {
+  transform: scale(1.065);
+}
+
+.artwork-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 2.5rem 1.2rem 1.1rem;
+  background: linear-gradient(to top, rgba(14, 13, 11, 0.92) 0%, rgba(14, 13, 11, 0.45) 60%, transparent 100%);
+  color: #ffffff;
+  transition: opacity 0.35s ease;
+}
+
+.artwork-zoom-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(17, 16, 14, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out-expo), background-color 0.25s ease;
+}
+
+.artwork-frame:hover .artwork-zoom-badge,
+.artwork-frame:focus-visible .artwork-zoom-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.artwork-zoom-badge:hover {
+  background: var(--accent-ochre);
+  color: var(--bg-obsidian);
+}
+
+/* Editorial Cards */
+.editorial-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo), border-color 0.3s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(200, 75, 36, 0.28);
+}
+
+.dark-section {
+  background: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+}
+
+/* Sticky Filter Bar (Events Page) */
+.filter-bar {
+  position: sticky;
+  top: 68px;
+  z-index: 40;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.filter-pill {
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition: all 0.25s var(--ease-out-expo);
+}
+
+.filter-pill:hover {
+  border-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+}
+
+.filter-pill.is-active {
+  background: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  border-color: var(--bg-obsidian);
+  box-shadow: 0 6px 18px rgba(17, 16, 14, 0.16);
+}
+
+/* ==========================================================================
+   Scroll Reveal Motion Choreography
+   ========================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(28px);
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.95);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* ==========================================================================
+   Modals & Museum Lightbox
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 11, 10, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
+}
+
+.modal-panel {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border-subtle);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.38s var(--ease-out-expo);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* Fullscreen Museum Lightbox */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(10, 9, 8, 0.96);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 1.75rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.lightbox-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
+}
+
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 3.25rem;
+}
+
+.lightbox-img {
+  max-height: 76vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo);
+}
+
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--accent-ochre);
+  border-color: var(--accent-ochre);
+  color: var(--bg-obsidian);
+}
+
+@media (max-width: 640px) {
+  .lightbox-stage {
+    padding: 0.75rem 0.25rem;
+  }
+  .lightbox-nav-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(17, 16, 14, 0.75);
+  }
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 150;
+  background: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(243, 193, 88, 0.35);
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out-expo);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Scrollbar Hide Helper for Horizontal Filter Strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   Living Art Vector Stage (Gliding Paintbrush & Calligraphic Ribbon)
+   ========================================================================== */
+.art-vector-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 35;
+  overflow: hidden;
+  opacity: 0.62;
+  transition: opacity 0.5s ease;
+}
+
+.art-vector-stage.is-paused {
+  opacity: 0;
+}
+
+.art-vector-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.art-cape-flutter {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: cape-flutter 0.85s ease-in-out infinite alternate;
+}
+
+.art-bristle-sway {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: bristle-sway 0.7s ease-in-out infinite alternate;
+}
+
+.art-rider-bob {
+  animation: rider-bob 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes cape-flutter {
+  0% { transform: skewY(-5deg) scaleX(0.95); }
+  100% { transform: skewY(6deg) scaleX(1.06); }
+}
+
+@keyframes bristle-sway {
+  0% { transform: skewY(-3deg); }
+  100% { transform: skewY(3deg); }
+}
+
+@keyframes rider-bob {
+  0% { transform: translateY(-1.5px); }
+  100% { transform: translateY(1.8px); }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .art-vector-stage { display: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hero-slide { transition: opacity 0.3s ease; transform: none !important; }
+}

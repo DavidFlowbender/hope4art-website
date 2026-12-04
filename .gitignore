@@ -1,0 +1,5 @@
+# Ignore raw unoptimized Google Drive export folders (web-optimized copies live in assets/exhibitions/)
+colours and time-20261204T063205Z-1-001/
+breathtaking-20261204T063238Z-1-001/
+.DS_Store
+Thumbs.db
