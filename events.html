@@ -3,818 +3,341 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Exhibitions, Outreach &amp; Artwork Archive — Culture Art Academy</title>
-  <meta name="description" content="Explore exhibitions, youth competitions, community outreach projects, and studio artworks from Culture Art Academy and Hope 4 Art Foundation in Lagos." />
-  <meta property="og:title" content="Exhibitions &amp; Archive — Culture Art Academy" />
-  <meta property="og:description" content="Browse flagship art exhibitions, school competitions, riverine community outreach, and original studio works." />
+  <title>Events - Culture Art Academy</title>
+  <meta name="description" content="Explore exhibitions, competitions, and outreach events from Culture Art Academy in Lagos." />
+  <meta property="og:title" content="Events - Culture Art Academy" />
+  <meta property="og:description" content="Browse our recent and flagship events, exhibitions, and community projects." />
   <meta property="og:image" content="LOGO.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Culture Art Academy" />
   <link rel="icon" href="LOGO.jpg" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80&w=1600&auto=format&fit=crop') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    .overlay-bg { background-color: rgba(255, 255, 255, 0.9); }
+    .paint-hover:hover { box-shadow: 0 0 20px rgba(249,115,22,.7); transform: translateY(-2px) scale(1.02); }
+    .heading-splash { position: relative; display: inline-block; padding: 0.5rem 1rem; font-family: "Playfair Display", serif; }
+    .heading-splash::before {
+      content: ""; position: absolute; inset: -10px;
+      background: url('https://www.transparenttextures.com/patterns/splatter.png'), linear-gradient(135deg,#ff0080,#ff8c00,#40e0d0);
+      background-blend-mode: screen; background-size: cover; opacity: .7; z-index: -1; border-radius: 12px; filter: blur(1px);
+    }
+    .logo-img { height: 48px; width: auto; }
+  </style>
 </head>
-<body>
+<body class="text-slate-800">
 
-  <!-- ====================================================================
-       SITE HEADER
-       ==================================================================== -->
-  <header id="siteHeader" class="site-header">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between">
-      <a href="index.html#home" class="flex items-center gap-3 group shrink-0">
-        <div class="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full overflow-hidden ring-2 ring-[#f3c158]/60 group-hover:ring-[#f3c158] transition">
-          <img src="LOGO.jpg" alt="" class="h-full w-full object-cover" />
-        </div>
-        <div class="leading-tight">
-          <span class="block font-display text-lg sm:text-2xl font-semibold text-[#f7f3ec] tracking-tight whitespace-nowrap">Culture Art Academy</span>
-          <span class="block font-mono-meta text-[0.62rem] text-[#f3c158]/90" aria-hidden="true">Lagos · Est. 2017</span>
-        </div>
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-indigo-700 via-orange-600 to-green-600 shadow overlay-bg">
+    <div class="mx-auto max-w-7xl px-4 flex items-center justify-between h-16 text-white">
+      <a href="index.html#home" class="flex items-center gap-2">
+        <img src="LOGO.jpg" alt="Culture Art Academy Logo" class="logo-img rounded-full">
+        <span class="text-xl font-bold" style="font-family: 'Playfair Display', serif;">Culture Art Academy</span>
       </a>
-
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
-        <a href="index.html#about" class="nav-link">About</a>
-        <a href="index.html#studio-works" class="nav-link">Artwork</a>
-        <a href="events.html" class="nav-link is-active" aria-current="page">Events &amp; Exhibitions</a>
-        <a href="index.html#programs" class="nav-link">Programs</a>
-        <a href="index.html#get-involved" class="nav-link">Get Involved</a>
-        <a href="index.html#contact" class="nav-link">Contact</a>
-        <button type="button" data-open-modal="donateModal" class="btn btn-primary btn-sm">
-          <span>Support Us</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </button>
+      <nav class="hidden md:flex gap-6 font-medium">
+        <a href="index.html#about" class="hover:text-yellow-400">About</a>
+        <a href="events.html" class="hover:text-yellow-400">Events</a>
+        <a href="index.html#programs" class="hover:text-yellow-400">Programs</a>
+        <a href="index.html#get-involved" class="hover:text-yellow-400">Get Involved</a>
+        <a href="index.html#contact" class="hover:text-yellow-400">Contact</a>
+        <button onclick="document.getElementById('donateModal').classList.remove('hidden')" class="rounded-lg bg-yellow-400 px-3 py-1 text-black font-semibold">Donate</button>
       </nav>
-
-      <!-- Mobile Menu Trigger -->
-      <div class="flex items-center gap-2.5 lg:hidden shrink-0">
-        <button type="button" data-open-modal="donateModal" class="hidden sm:inline-flex btn btn-primary btn-sm">Donate</button>
-        <button
-          id="openMobileMenu"
-          type="button"
-          class="h-10 w-10 rounded-full border border-white/25 bg-white/10 text-white flex items-center justify-center backdrop-blur-md"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="mobileDrawer"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- Mobile Full-Screen Drawer -->
-  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="LOGO.jpg" alt="Culture Art Academy" class="h-10 w-10 rounded-full object-cover ring-2 ring-[#f3c158]/60" />
-        <span class="font-display text-xl text-white font-semibold">Culture Art Academy</span>
-      </div>
-      <button
-        id="closeMobileMenu"
-        type="button"
-        class="h-10 w-10 rounded-full border border-white/25 text-white flex items-center justify-center"
-        aria-label="Close navigation menu"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-
-    <nav class="flex flex-col gap-5 my-8" aria-label="Mobile Menu Links">
-      <a href="index.html" class="font-display text-4xl text-white hover:text-[#f3c158] transition">Home</a>
-      <a href="index.html#about" class="font-display text-4xl text-white hover:text-[#f3c158] transition">About &amp; Foundation</a>
-      <a href="events.html" class="font-display text-4xl text-[#f3c158]">Events &amp; Exhibitions</a>
-      <a href="index.html#programs" class="font-display text-4xl text-white hover:text-[#f3c158] transition">Programs</a>
-      <a href="index.html#contact" class="font-display text-4xl text-white hover:text-[#f3c158] transition">Contact</a>
-    </nav>
-
-    <div class="border-t border-white/15 pt-5 flex flex-col gap-3">
-      <button type="button" data-open-modal="donateModal" class="btn btn-primary w-full">Support via Bank Transfer</button>
-      <p class="font-mono-meta text-center text-[#b8afa2]">FESTAC Town, Lagos · culturearta@gmail.com</p>
-    </div>
-  </div>
-
-  <!-- ====================================================================
-       ARCHIVE HERO BANNER
-       ==================================================================== -->
-  <section class="relative pt-36 pb-20 sm:pt-44 sm:pb-24 bg-[#11100e] text-[#f7f3ec] overflow-hidden">
-    <div
-      class="absolute inset-0 bg-cover bg-center opacity-30 scale-105"
-      style="background-image: url('assets/exhibitions/breathtaking/09-packed-gallery.jpg');"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="absolute inset-0"
-      style="background: linear-gradient(110deg, rgba(14,13,11,0.95) 0%, rgba(14,13,11,0.72) 55%, rgba(14,13,11,0.55) 100%), linear-gradient(to top, #11100e 0%, transparent 45%);"
-      aria-hidden="true"
-    ></div>
-
-    <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-        <div class="max-w-3xl">
-          <a href="index.html" class="inline-flex items-center gap-2 font-mono-meta text-[#f3c158] hover:text-white transition mb-6">
-            &larr; Back to Home
-          </a>
-          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.03] text-white">
-            Exhibitions, Outreach &amp; <span class="italic text-[#f3c158] font-medium">Studio Archive</span>
-          </h1>
-          <p class="mt-5 text-base sm:text-lg text-[#cfc7ba] max-w-2xl leading-relaxed">
-            A visual chronicle of our flagship museum exhibitions, secondary school competitions, environmental summer camps,
-            Makoko community mentoring, and original canvases from our Lagos studio.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <button type="button" data-open-modal="donateModal" class="btn btn-primary btn-sm">Support Future Shows</button>
-          <a href="index.html#contact" class="btn btn-outline-light btn-sm">Partner or Exhibit</a>
-        </div>
+  <!-- Hero -->
+  <section class="pt-24 pb-14 text-center text-white" style="background: url('https://images.unsplash.com/photo-1526401485004-2fda9f6d1f4b?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover;">
+    <div class="max-w-3xl mx-auto bg-black/60 p-6 rounded-lg">
+      <h1 class="text-5xl font-bold heading-splash">Events & Exhibitions</h1>
+      <p class="mt-3 opacity-90">Browse our recent and flagship events.</p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <button type="button" onclick="document.getElementById('donateModal').classList.remove('hidden')" class="bg-yellow-400 text-black px-4 py-2 rounded font-semibold">Donate</button>
+        <a href="index.html#contact" class="bg-white text-indigo-700 px-4 py-2 rounded font-semibold">Contact</a>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================
-       STICKY INTERACTIVE CATEGORY FILTER BAR
-       ==================================================================== -->
-  <div class="filter-bar">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" role="toolbar" aria-label="Filter archive collections">
-        <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All Archive</button>
-        <button type="button" class="filter-pill" data-filter="exhibitions" aria-pressed="false">Exhibitions</button>
-        <button type="button" class="filter-pill" data-filter="outreach" aria-pressed="false">Community Outreach</button>
-        <button type="button" class="filter-pill" data-filter="youth" aria-pressed="false">Youth &amp; Schools</button>
-        <button type="button" class="filter-pill" data-filter="studio" aria-pressed="false">Studio Artwork</button>
-      </div>
-      <span id="visibleCollectionCount" class="hidden sm:inline font-mono-meta text-[#5f584e] shrink-0">11 Collections</span>
-    </div>
-  </div>
+  <main class="overlay-bg py-14">
+    <div class="max-w-6xl mx-auto px-4 space-y-16">
 
-  <!-- ====================================================================
-       CURATED ARCHIVE SECTIONS
-       ==================================================================== -->
-  <main class="py-16 sm:py-24">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 space-y-24">
-
-      <!-- 01. ART TEACHERS EXHIBITION 3.0 - BREATHTAKING -->
-      <section id="breathtaking" data-event-section data-category="exhibitions" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <div class="flex flex-wrap items-center gap-3 mb-3">
-              <span class="eyebrow">01 · Flagship 2026 Exhibition</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#196b4b]/12 text-[#196b4b] font-mono-meta text-[0.65rem]">May 2–16, 2026 · Fobally Art World Africa, Lekki</span>
-            </div>
-            <h2 class="font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Art Teachers Exhibition 3.0 — <span class="italic text-[#a83b19]">Breathtaking</span>
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              Organized by <strong>Culture Art Academy</strong> in partnership with <strong>Fobally Art World Africa</strong>
-              (3 Obi Achebe Drive, Ikate, Lekki Phase 1, Lagos). Opening May 2, 2026 and running through May 16, 2026,
-              the third edition celebrated visual art educators, sculptors, painters, and photographers across Nigeria.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">10 Photographs</span>
+      <!-- Amuwo Secondary School Art Competition -->
+      <section id="amuwo">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-green-600 font-bold heading-splash">Amuwo Secondary School Art Competition</h2>
+          <a href="#amuwo-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          In partnership with Amuwo Odofin Local Government and the National Council of Arts and Culture, the competition brought students together to celebrate cultural identity, creativity, and resilience.
+        </p>
 
-        <div id="breathtaking-gallery" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <figure class="artwork-frame aspect-[16/10] sm:col-span-2 lg:col-span-2" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/01-curatorial-tour.jpg" data-lightbox-title="Founder Augustine Ekhaiyeme leading a curatorial walkthrough — Breathtaking 3.0" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/01-curatorial-tour.jpg" alt="Augustine Ekhaiyeme presenting artworks at Fobally Art World Africa" loading="lazy" />
-            <span class="artwork-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3] lg:aspect-auto lg:h-full" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/02-artists-group-portrait.jpg" data-lightbox-title="Exhibiting art teachers, mentors, and students group portrait" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/02-artists-group-portrait.jpg" alt="Group portrait of exhibiting artists and guests" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/03-opening-reception.jpg" data-lightbox-title="Opening day reception &amp; guests exploring gallery rooms" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/03-opening-reception.jpg" alt="Guests at the opening day reception in Lekki Phase 1" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/04-ilu-gallery-discussion.jpg" data-lightbox-title="Dialogue beside Ilu mixed-media canvas and wood sculpture" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/04-ilu-gallery-discussion.jpg" alt="Founder and guests conversing beside exhibited Ilu artwork" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/05-speaker-talk.jpg" data-lightbox-title="Curatorial talk &amp; artist reflections during exhibition" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/05-speaker-talk.jpg" alt="Artist addressing visitors beneath mosaic and portrait paintings" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/07-press-interview.jpg" data-lightbox-title="Press interview &amp; artistic commentary — Breathtaking 3.0" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/07-press-interview.jpg" alt="Press interview with Augustine Ekhaiyeme at the gallery" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/08-visitors-admiring.jpg" data-lightbox-title="Young visitors capturing portraits and figurative works" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/08-visitors-admiring.jpg" alt="Attendees admiring contemporary Nigerian portraits" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/09-packed-gallery.jpg" data-lightbox-title="Full gallery room during Art Teachers Exhibition 3.0 tour" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/09-packed-gallery.jpg" alt="Full gallery room filled with visitors during guided tour" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[16/9] sm:col-span-2 lg:col-span-2" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/06-sculptural-wall.jpg" data-lightbox-title="Gallery installation featuring relief bust &amp; framed photography" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/06-sculptural-wall.jpg" alt="Gallery wall featuring sculptural bust and nature photography" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3] lg:aspect-auto bg-[#f4eee4]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/breathtaking/poster.jpg" data-lightbox-title="Official Exhibition Poster — Art Teachers Exhibition 3.0: Breathtaking (May 2–16, 2026)" data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking" data-lightbox-group="breathtaking">
-            <img src="assets/exhibitions/breathtaking/poster.jpg" alt="Official flyer for Art Teachers Exhibition 3.0 Breathtaking at Fobally Art World Africa" loading="lazy" class="object-contain p-2 bg-[#f4eee4]" />
-            <div class="artwork-caption"><span class="font-mono-meta text-[#f3c158]">Official Poster</span></div>
-          </figure>
+        <div id="amuwo-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Amuwo Secondary School Art Competition/1.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 1" loading="lazy" width="400" height="176">
+          <img src="Amuwo Secondary School Art Competition/2.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 2" loading="lazy" width="400" height="176">
+          <img src="Amuwo Secondary School Art Competition/3.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 3" loading="lazy" width="400" height="176">
+          <img src="Amuwo Secondary School Art Competition/4.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 4" loading="lazy" width="400" height="176">
+          <img src="Amuwo Secondary School Art Competition/5.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 5" loading="lazy" width="400" height="176">
+          <img src="Amuwo Secondary School Art Competition/6.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 6" loading="lazy" width="400" height="176">
+          <img src="Amuwo Secondary School Art Competition/7.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 7" loading="lazy" width="400" height="176">
+          <img src="Amuwo Secondary School Art Competition/8.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Amuwo competition artwork 8" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Highlights from the student competition and award moments.</p>
       </section>
 
-      <!-- 02. COLOURS AND TIME - GROUP ART EXHIBITION (2026) -->
-      <section id="colours-and-time" data-event-section data-category="exhibitions" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <div class="flex flex-wrap items-center gap-3 mb-3">
-              <span class="eyebrow">02 · Group Art Exhibition</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#c84b24]/12 text-[#a83b19] font-mono-meta text-[0.65rem]">2026 · Photography &amp; Painting</span>
-            </div>
-            <h2 class="font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Colours and Time
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              A Culture Art Academy group exhibition examining how colour holds memory, movement, and the passage of eras—bringing
-              together fine-art photography (including <em>Between Moments</em> by Babatunde Daniel Atolagbe and <em>The Memory of Seasons</em>)
-              alongside expressive paintings by Augustine Ekhaiyeme and contemporary Lagos artists.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">10 Photographs</span>
+      <!-- Art Instructor for NCF Summer Camp -->
+      <section id="ncf">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-indigo-700 font-bold heading-splash">Art Instructor for NCF Summer Camp</h2>
+          <a href="#ncf-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          Hands-on sessions focused on environmental themes - helping campers express conservation ideas through drawing, painting, and mixed media.
+        </p>
 
-        <div id="colours-and-time-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-5">
-          <figure class="artwork-frame aspect-[4/5] md:col-span-2 md:row-span-2" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/06-between-moments.jpg" data-lightbox-title="Between Moments — Photography by Babatunde Daniel Atolagbe (2026)" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/06-between-moments.jpg" alt="Between Moments vivid magenta motion photograph by Babatunde Daniel Atolagbe" loading="lazy" />
-            <div class="artwork-caption">
-              <span class="font-mono-meta text-[#f3c158]">Babatunde Daniel Atolagbe · 2026</span>
-              <span class="block font-display text-2xl font-semibold">Between Moments</span>
-            </div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/04-typewriter-to-digital.jpg" data-lightbox-title="Eras in Transition — Olympia Typewriter &amp; Digital Cosmos" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/04-typewriter-to-digital.jpg" alt="Framed artwork blending a vintage Olympia typewriter into a glowing laptop across time" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/05-rising-together.jpg" data-lightbox-title="Sunset Ascent — Painting from Colours and Time" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/05-rising-together.jpg" alt="Vibrant sunset painting of figures climbing a ridge hand in hand" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/07-seated-reflection.jpg" data-lightbox-title="Quiet Hour — Painting by Ekhaiyeme A. (Culture 2017)" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/07-seated-reflection.jpg" alt="Expressive seated figure painting signed Ekhaiyeme A. 2017" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/08-forest-stream.jpg" data-lightbox-title="Woodland Stream — Canvas by Ekhaiyeme A.I. (Culture 2025)" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/08-forest-stream.jpg" alt="Impressionist forest stream painting signed Ekhaiyeme A.I. 2025" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3] md:col-span-2" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/01-gallery-view.jpg" data-lightbox-title="Visitor viewing Circles of Time, still-life photography, and paintings" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/01-gallery-view.jpg" alt="Visitor admiring Circles of Time painting and gourds still life" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3] md:col-span-2" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/02-walkthrough.jpg" data-lightbox-title="Exhibition room walkthrough with founder &amp; guests" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/02-walkthrough.jpg" alt="Guests browsing framed works and canvases on display" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/03-artist-talk.jpg" data-lightbox-title="Curator presenting still-life photography to guest" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/03-artist-talk.jpg" alt="Artist discussing gourds photography with a visitor" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3] md:col-span-2" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/10-memory-of-seasons.jpg" data-lightbox-title="Guests discussing Hours in Colour &amp; The Memory of Seasons" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/10-memory-of-seasons.jpg" alt="Visitors discussing The Memory of Seasons and Hours in Colour artworks" loading="lazy" />
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="assets/exhibitions/colours-and-time/09-exhibitor-portrait.jpg" data-lightbox-title="Exhibiting artist portrait at Colours and Time" data-lightbox-collection="Colours and Time — Group Art Exhibition" data-lightbox-group="colours-and-time">
-            <img src="assets/exhibitions/colours-and-time/09-exhibitor-portrait.jpg" alt="Smiling exhibiting artist standing beside sunset and cosmic artworks" loading="lazy" class="object-top" />
-          </figure>
+        <div id="ncf-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Art instructor for NCF summer camp/1.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="NCF summer camp activity 1" loading="lazy" width="400" height="176">
+          <img src="Art instructor for NCF summer camp/2.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="NCF summer camp activity 2" loading="lazy" width="400" height="176">
+          <img src="Art instructor for NCF summer camp/3.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="NCF summer camp activity 3" loading="lazy" width="400" height="176">
+          <img src="Art instructor for NCF summer camp/4.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="NCF summer camp activity 4" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Campers exploring conservation themes through art.</p>
       </section>
 
-      <!-- 03. ART TEACHERS EXHIBITION - SECOND EDITION -->
-      <section id="teachers-second" data-event-section data-category="exhibitions" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <div class="flex flex-wrap items-center gap-3 mb-3">
-              <span class="eyebrow">03 · Second Edition</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#196b4b]/12 text-[#196b4b] font-mono-meta text-[0.65rem]">Nov 29, 2025 · CRIMMD Museum</span>
-            </div>
-            <h2 class="font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Art Teachers Exhibition — <span class="italic text-[#a83b19]">Freedom of Expression</span>
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              Held at the CRIMMD Museum of Nigerian History, Ajao Estate, Lagos, the second edition celebrated the creativity,
-              dedication, and artistic identity of visual art teachers, instructors, and mentors.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">5 Photographs</span>
+      <!-- Art Teachers Exhibition - Second Edition -->
+      <section id="teachers-second">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-orange-600 font-bold heading-splash">Art Teachers Exhibition - Second Edition</h2>
+          <a href="#teachers-second-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          The second edition, themed "Freedom of Expression," celebrated the work of art teachers, instructors, and mentors who inspire others through the visual arts.
+        </p>
 
-        <div id="teachers-second-gallery" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <figure
-            class="artwork-frame aspect-[16/10] sm:col-span-2 lg:col-span-2"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="Art Teachers Exhibition - second edition/5.jpeg"
-            data-lightbox-title="Exhibition guests exploring paintings and sculptural busts"
-            data-lightbox-collection="Art Teachers Exhibition — 2nd Edition"
-            data-lightbox-group="teachers-second"
-          >
-            <img src="Art Teachers Exhibition - second edition/5.jpeg" alt="Exhibition guests discussing artworks at CRIMMD Museum" loading="lazy" />
-            <span class="artwork-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
-          </figure>
-
-          <figure
-            class="artwork-frame aspect-[4/3] lg:aspect-auto lg:h-full"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="Art Teachers Exhibition - second edition/1.jpeg"
-            data-lightbox-title="Mixed-media sculptural bust &amp; abstract painting"
-            data-lightbox-collection="Art Teachers Exhibition — 2nd Edition"
-            data-lightbox-group="teachers-second"
-          >
-            <img src="Art Teachers Exhibition - second edition/1.jpeg" alt="Sculptural bust with iridescent headdress beside abstract canvas" loading="lazy" />
-            <span class="artwork-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
-          </figure>
-
-          <figure
-            class="artwork-frame aspect-[4/3]"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="Art Teachers Exhibition - second edition/2.jpeg"
-            data-lightbox-title="Gallery wall featuring Lagos seascape, danfo &amp; mosaic works"
-            data-lightbox-collection="Art Teachers Exhibition — 2nd Edition"
-            data-lightbox-group="teachers-second"
-          >
-            <img src="Art Teachers Exhibition - second edition/2.jpeg" alt="Gallery wall featuring danfo flood painting and colourful canvases" loading="lazy" />
-            <span class="artwork-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
-          </figure>
-
-          <figure
-            class="artwork-frame aspect-[4/3]"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="Art Teachers Exhibition - second edition/4.jpeg"
-            data-lightbox-title="Opening reception &amp; curator walkthrough at CRIMMD Museum"
-            data-lightbox-collection="Art Teachers Exhibition — 2nd Edition"
-            data-lightbox-group="teachers-second"
-          >
-            <img src="Art Teachers Exhibition - second edition/4.jpeg" alt="Packed exhibition hall with guests and media coverage" loading="lazy" />
-            <span class="artwork-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
-          </figure>
-
-          <figure
-            class="artwork-frame aspect-[4/3]"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="Art Teachers Exhibition - second edition/6.jpeg"
-            data-lightbox-title="Visitor admiring acrylic and realism canvases"
-            data-lightbox-collection="Art Teachers Exhibition — 2nd Edition"
-            data-lightbox-group="teachers-second"
-          >
-            <img src="Art Teachers Exhibition - second edition/6.jpeg" alt="Guest enjoying contemporary Nigerian paintings on gallery wall" loading="lazy" />
-            <span class="artwork-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
-          </figure>
+        <div id="teachers-second-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Art Teachers Exhibition - second edition/1.jpeg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art Teachers Exhibition second edition artwork 1" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - second edition/2.jpeg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art Teachers Exhibition second edition artwork 2" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - second edition/3.jpeg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art Teachers Exhibition second edition artwork 3" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - second edition/4.jpeg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art Teachers Exhibition second edition artwork 4" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - second edition/5.jpeg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art Teachers Exhibition second edition artwork 5" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - second edition/6.jpeg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art Teachers Exhibition second edition artwork 6" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Highlights from the second edition exhibition.</p>
       </section>
 
-      <!-- 02. STUDIO ARTWORK GALLERY -->
-      <section id="our-artwork" data-event-section data-category="studio" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">04 · Studio Collection</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Studio Artwork Gallery
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              A curated look into original studio creations—paintings, textiles, and portraits exploring Lagos city life,
-              musical rhythm, craftsmanship, and cultural heritage.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">8 Original Works</span>
+
+      <!-- Art Teachers Exhibition - Maiden Edition -->
+      <section id="teachers">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-orange-600 font-bold heading-splash">Art Teachers Exhibition - Maiden Edition</h2>
+          <a href="#teachers-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          A platform for teachers to showcase their creative work while spotlighting conservation, sustainability, and cultural storytelling.
+        </p>
 
-        <div id="our-artwork-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-5">
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Lagos life.jpg" data-lightbox-title="Lagos Life — Yellow Danfos &amp; Market Energy" data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Lagos life.jpg" alt="Lagos Life painting" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Lagos Life</span></div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Sisi.jpg" data-lightbox-title="Sisi — Royal Ink &amp; Coral Pattern Study" data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Sisi.jpg" alt="Sisi artwork" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Sisi</span></div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Ilu.jpg" data-lightbox-title="Ilu — Talking Drummers Mixed-Media Collage" data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Ilu.jpg" alt="Ilu artwork" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Ilu</span></div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Music.jpg" data-lightbox-title="Music — Flutist Study by Ekhaiyeme A." data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Music.jpg" alt="Music artwork" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Music</span></div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Omoge.jpg" data-lightbox-title="Omoge — Contemporary Figurative Expression" data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Omoge.jpg" alt="Omoge artwork" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Omoge</span></div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Black and white.jpg" data-lightbox-title="Black &amp; White — Chiaroscuro Portrait" data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Black and white.jpg" alt="Black and white artwork" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Black &amp; White</span></div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Babajide Sanwo Olu.jpg" data-lightbox-title="Babajide Sanwo-Olu — Textured Portrait Study" data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Babajide Sanwo Olu.jpg" alt="Babajide Sanwo Olu portrait artwork" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Babajide Sanwo-Olu</span></div>
-          </figure>
-
-          <figure class="artwork-frame aspect-[4/5]" role="button" tabindex="0" data-lightbox-src="Our Artwork/Cherish your craft.jpg" data-lightbox-title="Cherish Your Craft — Studio Tribute" data-lightbox-collection="Studio Artwork Gallery" data-lightbox-group="our-artwork">
-            <img src="Our Artwork/Cherish your craft.jpg" alt="Cherish your craft artwork" loading="lazy" />
-            <div class="artwork-caption"><span class="font-display text-xl font-semibold">Cherish Your Craft</span></div>
-          </figure>
+        <div id="teachers-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Art Teachers Exhibition - maiden edition/1.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art teachers exhibition artwork 1" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - maiden edition/2.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art teachers exhibition artwork 2" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - maiden edition/3.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art teachers exhibition artwork 3" loading="lazy" width="400" height="176">
+          <img src="Art Teachers Exhibition - maiden edition/4.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Art teachers exhibition artwork 4" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Snapshots from the inaugural exhibition showcase.</p>
       </section>
 
-      <!-- 03. COLLABORATION WITH THE SPOTLIGHT NAIJA - MAKOKO RIVERINE PROJECT -->
-      <section id="spotlight" data-event-section data-category="outreach" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">05 · Community Outreach</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Makoko Riverine Project <span class="italic text-[#a83b19]">with The Spotlight Naija</span>
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              In partnership with <strong>The Spotlight Naija</strong>, we brought hands-on art education and personal
-              mentorship to children in the Makoko Riverine community in Lagos—sparking joy, hope, and bold imagination.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">5 Photographs</span>
+      <!-- Collaboration with The Spotlight Naija - Makoko Riverine Project -->
+      <section id="spotlight">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-rose-600 font-bold heading-splash">Collaboration with The Spotlight Naija - Makoko Riverine Project</h2>
+          <a href="#spotlight-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          In partnership with <strong>The Spotlight Naija</strong>, we brought art education and mentorship to the Makoko Riverine community in Lagos - helping children express hope and imagination through creativity.
+        </p>
 
-        <div id="spotlight-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-5">
-          <figure class="artwork-frame aspect-[16/10] col-span-2 md:col-span-2" role="button" tabindex="0" data-lightbox-src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/2.jpg" data-lightbox-title="Celebrating young artists in front of the Lagos bridge mural" data-lightbox-collection="Makoko Riverine Project" data-lightbox-group="spotlight">
-            <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/2.jpg" alt="Makoko riverine art session celebration" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3] md:aspect-auto md:h-full" role="button" tabindex="0" data-lightbox-src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/1.jpg" data-lightbox-title="Culture Art Academy &amp; The Spotlight Naija leadership" data-lightbox-collection="Makoko Riverine Project" data-lightbox-group="spotlight">
-            <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/1.jpg" alt="Makoko riverine art session partners" loading="lazy" class="object-top" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/3.jpg" data-lightbox-title="Guided painting workshop in Makoko" data-lightbox-collection="Makoko Riverine Project" data-lightbox-group="spotlight">
-            <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/3.jpg" alt="Makoko riverine art session 3" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/4.jpg" data-lightbox-title="Mentoring children in creative expression" data-lightbox-collection="Makoko Riverine Project" data-lightbox-group="spotlight">
-            <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/4.jpg" alt="Makoko riverine art session 4" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/5.jpg" data-lightbox-title="Community art showcase moments" data-lightbox-collection="Makoko Riverine Project" data-lightbox-group="spotlight">
-            <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/5.jpg" alt="Makoko riverine art session 5" loading="lazy" />
-          </figure>
+        <div id="spotlight-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/1.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Makoko riverine art session 1" loading="lazy" width="400" height="176">
+          <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/2.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Makoko riverine art session 2" loading="lazy" width="400" height="176">
+          <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/3.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Makoko riverine art session 3" loading="lazy" width="400" height="176">
+          <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/4.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Makoko riverine art session 4" loading="lazy" width="400" height="176">
+          <img src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/5.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Makoko riverine art session 5" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Moments from art mentoring in the Makoko community.</p>
       </section>
 
-      <!-- 04. AMUWO SECONDARY SCHOOL ART COMPETITION -->
-      <section id="amuwo" data-event-section data-category="youth" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">06 · Youth Competition</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Amuwo Secondary School Art Competition
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              In partnership with <strong>Amuwo Odofin Local Government</strong> and the <strong>National Council for Arts and Culture</strong>,
-              students across secondary schools came together to celebrate cultural identity, environment, and resilience.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">8 Photographs</span>
+      <!-- Hope for Art Foundation Events -->
+      <section id="foundation-events">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-pink-600 font-bold heading-splash">Hope for Art Foundation Events</h2>
+          <a href="#foundation-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          Outreach activities and showcases powered by the Foundation - where creativity meets purpose.
+        </p>
 
-        <div id="amuwo-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-5">
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/1.jpg" data-lightbox-title="Award presentation &amp; certificates — Amuwo Competition" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/1.jpg" alt="Amuwo competition artwork 1" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/2.jpg" data-lightbox-title="Student participants showcasing creativity" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/2.jpg" alt="Amuwo competition artwork 2" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/3.jpg" data-lightbox-title="Young artists in action during competition" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/3.jpg" alt="Amuwo competition artwork 3" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/4.jpg" data-lightbox-title="Competition highlight &amp; judges' review" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/4.jpg" alt="Amuwo competition artwork 4" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/5.jpg" data-lightbox-title="Art supplies &amp; recognition prizes" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/5.jpg" alt="Amuwo competition artwork 5" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/6.jpg" data-lightbox-title="Student artwork showcase" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/6.jpg" alt="Amuwo competition artwork 6" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/7.jpg" data-lightbox-title="Secondary school delegates &amp; mentors" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/7.jpg" alt="Amuwo competition artwork 7" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Amuwo Secondary School Art Competition/8.jpg" data-lightbox-title="Closing celebration &amp; group honors" data-lightbox-collection="Amuwo Secondary School Art Competition" data-lightbox-group="amuwo">
-            <img src="Amuwo Secondary School Art Competition/8.jpg" alt="Amuwo competition artwork 8" loading="lazy" />
-          </figure>
+        <div id="foundation-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Hope for Art foundation events/1.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Hope for Art foundation event 1" loading="lazy" width="400" height="176">
+          <img src="Hope for Art foundation events/2.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Hope for Art foundation event 2" loading="lazy" width="400" height="176">
+          <img src="Hope for Art foundation events/3.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Hope for Art foundation event 3" loading="lazy" width="400" height="176">
+          <img src="Hope for Art foundation events/4.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Hope for Art foundation event 4" loading="lazy" width="400" height="176">
+          <img src="Hope for Art foundation events/5.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Hope for Art foundation event 5" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Community outreach and foundation-led showcases.</p>
       </section>
 
-      <!-- 05. ART TEACHERS EXHIBITION - MAIDEN EDITION -->
-      <section id="teachers" data-event-section data-category="exhibitions" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">07 · Inaugural Exhibition</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Art Teachers Exhibition — Maiden Edition
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              The inaugural platform for visual art educators to step from the classroom onto the gallery floor,
-              spotlighting conservation, sustainability, and Nigerian cultural storytelling.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">5 Photographs</span>
+      <!-- Olaniyi Atolagbe Solo Exhibition -->
+      <section id="olaniyi">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-purple-700 font-bold heading-splash">Olaniyi Atolagbe Solo Exhibition</h2>
+          <a href="#olaniyi-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          A captivating solo exhibition by Olaniyi Atolagbe, highlighting visual storytelling and contemporary Nigerian art.
+        </p>
 
-        <div id="teachers-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-5">
-          <figure class="artwork-frame aspect-[16/10] col-span-2 md:col-span-2" role="button" tabindex="0" data-lightbox-src="Art Teachers Exhibition - maiden edition/5.jpg" data-lightbox-title="Maiden edition gallery hall with wildlife &amp; figurative canvases" data-lightbox-collection="Art Teachers Exhibition — Maiden Edition" data-lightbox-group="teachers-maiden">
-            <img src="Art Teachers Exhibition - maiden edition/5.jpg" alt="Art teachers exhibition maiden edition gallery hall" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3] md:aspect-auto md:h-full" role="button" tabindex="0" data-lightbox-src="Art Teachers Exhibition - maiden edition/1.jpg" data-lightbox-title="Inaugural showcase highlight 1" data-lightbox-collection="Art Teachers Exhibition — Maiden Edition" data-lightbox-group="teachers-maiden">
-            <img src="Art Teachers Exhibition - maiden edition/1.jpg" alt="Art teachers exhibition artwork 1" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Art Teachers Exhibition - maiden edition/2.jpg" data-lightbox-title="Inaugural showcase highlight 2" data-lightbox-collection="Art Teachers Exhibition — Maiden Edition" data-lightbox-group="teachers-maiden">
-            <img src="Art Teachers Exhibition - maiden edition/2.jpg" alt="Art teachers exhibition artwork 2" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Art Teachers Exhibition - maiden edition/3.jpg" data-lightbox-title="Inaugural showcase highlight 3" data-lightbox-collection="Art Teachers Exhibition — Maiden Edition" data-lightbox-group="teachers-maiden">
-            <img src="Art Teachers Exhibition - maiden edition/3.jpg" alt="Art teachers exhibition artwork 3" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Art Teachers Exhibition - maiden edition/4.jpg" data-lightbox-title="Inaugural showcase highlight 4" data-lightbox-collection="Art Teachers Exhibition — Maiden Edition" data-lightbox-group="teachers-maiden">
-            <img src="Art Teachers Exhibition - maiden edition/4.jpg" alt="Art teachers exhibition artwork 4" loading="lazy" />
-          </figure>
+        <div id="olaniyi-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Olaniyi Atolagbe solo exhibition/1.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Olaniyi Atolagbe exhibition artwork 1" loading="lazy" width="400" height="176">
+          <img src="Olaniyi Atolagbe solo exhibition/2.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Olaniyi Atolagbe exhibition artwork 2" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Selections from the solo exhibition showcase.</p>
       </section>
 
-      <!-- 06. ART INSTRUCTOR FOR NCF SUMMER CAMP -->
-      <section id="ncf" data-event-section data-category="youth" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">08 · Environmental Art</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Art Instructor for NCF Summer Camp
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              Outdoor hands-on workshops with the Nigerian Conservation Foundation—guiding young campers to express
-              wildlife conservation and environmental stewardship through drawing, painting, and mixed media.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">4 Photographs</span>
+      <!-- Our Artwork -->
+      <section id="our-artwork">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-fuchsia-700 font-bold heading-splash">Artwork Gallery</h2>
+          <a href="#our-artwork-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          A curated peek into studio creations - paintings and illustrations that explore culture, city life, rhythm, and identity.
+        </p>
 
-        <div id="ncf-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-5">
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Art instructor for NCF summer camp/1.jpg" data-lightbox-title="Campers proudly displaying their conservation paintings" data-lightbox-collection="NCF Summer Camp" data-lightbox-group="ncf">
-            <img src="Art instructor for NCF summer camp/1.jpg" alt="NCF summer camp activity 1" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Art instructor for NCF summer camp/2.jpg" data-lightbox-title="Nature-inspired painting session" data-lightbox-collection="NCF Summer Camp" data-lightbox-group="ncf">
-            <img src="Art instructor for NCF summer camp/2.jpg" alt="NCF summer camp activity 2" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Art instructor for NCF summer camp/3.jpg" data-lightbox-title="Guided mixed-media exploration" data-lightbox-collection="NCF Summer Camp" data-lightbox-group="ncf">
-            <img src="Art instructor for NCF summer camp/3.jpg" alt="NCF summer camp activity 3" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Art instructor for NCF summer camp/4.jpg" data-lightbox-title="Young environmental storytellers at NCF" data-lightbox-collection="NCF Summer Camp" data-lightbox-group="ncf">
-            <img src="Art instructor for NCF summer camp/4.jpg" alt="NCF summer camp activity 4" loading="lazy" />
-          </figure>
+        <div id="our-artwork-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Our Artwork/Babajide Sanwo Olu.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Babajide Sanwo Olu artwork" loading="lazy" width="400" height="176">
+          <img src="Our Artwork/Black and white.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Black and white artwork" loading="lazy" width="400" height="176">
+          <img src="Our Artwork/Cherish your craft.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Cherish your craft artwork" loading="lazy" width="400" height="176">
+          <img src="Our Artwork/Ilu.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Ilu artwork" loading="lazy" width="400" height="176">
+          <img src="Our Artwork/Lagos life.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Lagos life artwork" loading="lazy" width="400" height="176">
+          <img src="Our Artwork/Music.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Music artwork" loading="lazy" width="400" height="176">
+          <img src="Our Artwork/Omoge.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Omoge artwork" loading="lazy" width="400" height="176">
+          <img src="Our Artwork/Sisi.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Sisi artwork" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">Selected studio artworks across themes and styles.</p>
       </section>
 
-      <!-- 07. HOPE FOR ART FOUNDATION EVENTS -->
-      <section id="foundation-events" data-event-section data-category="outreach" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">09 · Foundation Outreach</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Hope 4 Art Foundation Events
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              Cultural showcases, youth empowerment festivals, and outreach gatherings powered by the Hope 4 Art Foundation—where
-              creativity meets social purpose.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">5 Photographs</span>
+      <!-- Others -->
+      <section id="others">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 class="text-3xl text-teal-700 font-bold heading-splash">Other Moments</h2>
+          <a href="#others-gallery" class="text-sm underline">Jump to gallery -></a>
         </div>
+        <p class="mt-3 text-slate-700">
+          A mixed selection of moments and visuals from various activities and appearances.
+        </p>
 
-        <div id="foundation-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-5">
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Hope for Art foundation events/1.jpg" data-lightbox-title="Hope 4 Art 4th Edition cultural performance &amp; youth showcase" data-lightbox-collection="Hope 4 Art Foundation Events" data-lightbox-group="foundation">
-            <img src="Hope for Art foundation events/1.jpg" alt="Hope for Art foundation event 1" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Hope for Art foundation events/2.jpg" data-lightbox-title="Foundation outreach &amp; community celebration 2" data-lightbox-collection="Hope 4 Art Foundation Events" data-lightbox-group="foundation">
-            <img src="Hope for Art foundation events/2.jpg" alt="Hope for Art foundation event 2" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Hope for Art foundation events/3.jpg" data-lightbox-title="Foundation outreach &amp; community celebration 3" data-lightbox-collection="Hope 4 Art Foundation Events" data-lightbox-group="foundation">
-            <img src="Hope for Art foundation events/3.jpg" alt="Hope for Art foundation event 3" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Hope for Art foundation events/4.jpg" data-lightbox-title="Foundation outreach &amp; community celebration 4" data-lightbox-collection="Hope 4 Art Foundation Events" data-lightbox-group="foundation">
-            <img src="Hope for Art foundation events/4.jpg" alt="Hope for Art foundation event 4" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Hope for Art foundation events/5.jpg" data-lightbox-title="Foundation outreach &amp; community celebration 5" data-lightbox-collection="Hope 4 Art Foundation Events" data-lightbox-group="foundation">
-            <img src="Hope for Art foundation events/5.jpg" alt="Hope for Art foundation event 5" loading="lazy" />
-          </figure>
+        <div id="others-gallery" class="grid gap-4 mt-6 grid-cols-2 md:grid-cols-3">
+          <img src="Others/1.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Community outreach moment 1" loading="lazy" width="400" height="176">
+          <img src="Others/2.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Community outreach moment 2" loading="lazy" width="400" height="176">
+          <img src="Others/3.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Community outreach moment 3" loading="lazy" width="400" height="176">
+          <img src="Others/4.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Community outreach moment 4" loading="lazy" width="400" height="176">
+          <img src="Others/5.jpg" class="object-cover w-full h-44 cursor-pointer rounded-lg paint-hover" onclick="openImageModal(this.src)" alt="Community outreach moment 5" loading="lazy" width="400" height="176">
         </div>
+        <p class="mt-3 text-sm text-slate-600 italic">More highlights from workshops, visits, and community events.</p>
       </section>
 
-      <!-- 08. OLANIYI ATOLAGBE SOLO EXHIBITION -->
-      <section id="olaniyi" data-event-section data-category="exhibitions" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">10 · Solo Showcase</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Olaniyi Atolagbe Solo Exhibition
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              A captivating solo exhibition by Olaniyi Atolagbe exploring motion, urban rhythm, and contemporary Nigerian visual storytelling.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">2 Photographs</span>
-        </div>
-
-        <div id="olaniyi-gallery" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
-          <figure class="artwork-frame aspect-[16/10]" role="button" tabindex="0" data-lightbox-src="Olaniyi Atolagbe solo exhibition/1.jpg" data-lightbox-title="Urban Motion Study — Olaniyi Atolagbe Solo Exhibition" data-lightbox-collection="Olaniyi Atolagbe Solo Exhibition" data-lightbox-group="olaniyi">
-            <img src="Olaniyi Atolagbe solo exhibition/1.jpg" alt="Olaniyi Atolagbe exhibition artwork 1" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[16/10]" role="button" tabindex="0" data-lightbox-src="Olaniyi Atolagbe solo exhibition/2.jpg" data-lightbox-title="Exhibition Selection — Olaniyi Atolagbe Solo Exhibition" data-lightbox-collection="Olaniyi Atolagbe Solo Exhibition" data-lightbox-group="olaniyi">
-            <img src="Olaniyi Atolagbe solo exhibition/2.jpg" alt="Olaniyi Atolagbe exhibition artwork 2" loading="lazy" />
-          </figure>
-        </div>
-      </section>
-
-      <!-- 09. OTHER MOMENTS -->
-      <section id="others" data-event-section data-category="outreach" data-reveal>
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
-          <div class="max-w-3xl">
-            <span class="eyebrow">11 · Community Diary</span>
-            <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614]">
-              Other Moments
-            </h2>
-            <p class="mt-3 text-[#524c44] leading-relaxed">
-              Candid snapshots from studio visits, workshops, collaborations, and community appearances across Lagos.
-            </p>
-          </div>
-          <span class="font-mono-meta text-[#5f584e] shrink-0">5 Photographs</span>
-        </div>
-
-        <div id="others-gallery" class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-5">
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Others/1.jpg" data-lightbox-title="Studio &amp; community appearance 1" data-lightbox-collection="Other Moments" data-lightbox-group="others">
-            <img src="Others/1.jpg" alt="Community outreach moment 1" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Others/2.jpg" data-lightbox-title="Studio &amp; community appearance 2" data-lightbox-collection="Other Moments" data-lightbox-group="others">
-            <img src="Others/2.jpg" alt="Community outreach moment 2" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Others/3.jpg" data-lightbox-title="Studio &amp; community appearance 3" data-lightbox-collection="Other Moments" data-lightbox-group="others">
-            <img src="Others/3.jpg" alt="Community outreach moment 3" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Others/4.jpg" data-lightbox-title="Studio &amp; community appearance 4" data-lightbox-collection="Other Moments" data-lightbox-group="others">
-            <img src="Others/4.jpg" alt="Community outreach moment 4" loading="lazy" />
-          </figure>
-          <figure class="artwork-frame aspect-[4/3]" role="button" tabindex="0" data-lightbox-src="Others/5.jpg" data-lightbox-title="Studio &amp; community appearance 5" data-lightbox-collection="Other Moments" data-lightbox-group="others">
-            <img src="Others/5.jpg" alt="Community outreach moment 5" loading="lazy" />
-          </figure>
-        </div>
-      </section>
 
     </div>
   </main>
 
-  <!-- ====================================================================
-       BOTTOM CTA BAND
-       ==================================================================== -->
-  <section class="dark-section py-20 border-t border-white/10">
-    <div class="mx-auto max-w-4xl px-5 sm:px-8 text-center">
-      <span class="eyebrow eyebrow--gold">Be Part of the Next Chapter</span>
-      <h2 class="mt-4 font-display text-4xl sm:text-5xl font-semibold text-white">
-        Help us bring the next exhibition &amp; youth workshop to life.
-      </h2>
-      <p class="mt-4 text-[#b8afa2]">
-        Support Culture Art Academy directly or reach out to co-host an exhibition or school workshop in Lagos.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3.5">
-        <button type="button" data-open-modal="donateModal" class="btn btn-primary">Donate via Bank Transfer</button>
-        <a href="index.html#contact" class="btn btn-outline-light">Contact the Studio</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       EDITORIAL FOOTER
-       ==================================================================== -->
-  <footer class="dark-section border-t border-white/10 py-12">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <img src="LOGO.jpg" alt="Culture Art Academy" class="h-10 w-10 rounded-full object-cover ring-1 ring-white/25" />
-        <div>
-          <p class="font-display text-xl font-semibold text-white">Culture Art Academy</p>
-          <p class="text-xs text-[#a69d90]">FESTAC Town, Lagos · culturearta@gmail.com</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-[#b8afa2]">
-        <a href="index.html" class="hover:text-white transition">Home</a>
-        <a href="index.html#about" class="hover:text-white transition">About</a>
-        <a href="index.html#programs" class="hover:text-white transition">Programs</a>
-        <button type="button" data-open-modal="donateModal" class="hover:text-[#f3c158] transition">Donate</button>
-      </div>
-
-      <p class="text-xs text-[#8e867b]">
-        &copy; <span data-current-year></span> Culture Art Academy, Lagos.
-      </p>
-    </div>
+  <!-- Footer -->
+  <footer class="py-6 text-center text-sm text-white bg-gradient-to-r from-indigo-700 via-orange-600 to-green-600">
+    <p>&copy; <span id="year"></span> Culture Art Academy, Lagos.</p>
   </footer>
 
-  <!-- ====================================================================
-       MUSEUM LIGHTBOX
-       ==================================================================== -->
-  <div id="museumLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
-    <div class="flex items-center justify-between gap-4 text-white">
-      <div>
-        <span id="lightboxCollection" class="font-mono-meta text-[#f3c158] block">Exhibition Archive</span>
-        <h3 id="lightboxTitle" class="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">Gallery View</h3>
-      </div>
-      <div class="flex items-center gap-4">
-        <span id="lightboxCounter" class="font-mono-meta text-[#b8afa2]">01 / 05</span>
-        <button
-          id="lightboxClose"
-          type="button"
-          class="h-10 w-10 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
-          aria-label="Close gallery viewer"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="lightbox-stage">
-      <button id="lightboxPrev" type="button" class="lightbox-nav-btn left-2 sm:left-4" aria-label="Previous image">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <img id="lightboxImage" src="" alt="" class="lightbox-img" />
-      <button id="lightboxNext" type="button" class="lightbox-nav-btn right-2 sm:right-4" aria-label="Next image">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
-
-    <div class="text-center font-mono-meta text-[#8e867b]">
-      Use &larr; &rarr; arrow keys or swipe · Press ESC to close
-    </div>
+  <!-- Global Image Modal -->
+  <div id="imageModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/90" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+    <p id="imageModalTitle" class="sr-only">Image preview</p>
+    <button id="closeImageModal" type="button" onclick="closeImageModal()" class="absolute top-4 right-6 text-white text-3xl" aria-label="Close image viewer">X</button>
+    <button type="button" onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 text-white text-base bg-black/40 px-3 py-2 rounded-full" aria-label="Previous image">Prev</button>
+    <img id="modalImage" src="" class="max-h-[80vh] w-auto mx-auto rounded-lg shadow-lg" />
+    <button type="button" onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 text-white text-base bg-black/40 px-3 py-2 rounded-full" aria-label="Next image">Next</button>
   </div>
 
-  <!-- ====================================================================
-       DONATE MODAL (DIRECT BANK TRANSFER)
-       ==================================================================== -->
-  <div id="donateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle" aria-hidden="true">
-    <div class="modal-panel p-7 sm:p-9 relative">
-      <button
-        type="button"
-        data-close-modal
-        class="absolute top-5 right-5 h-9 w-9 rounded-full bg-[#f2ebe0] hover:bg-[#e7ddd0] text-[#181614] flex items-center justify-center transition"
-        aria-label="Close donation dialog"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-
-      <span class="eyebrow">Direct Bank Transfer</span>
-      <h3 id="donateModalTitle" class="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#181614]">
-        Support Our Work
-      </h3>
-      <p class="mt-2 text-sm text-[#524c44]">
-        Your contribution directly funds art supplies, youth mentorship, and community outreach across Lagos.
+  <!-- Donate Modal -->
+  <div id="donateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="bg-white rounded-lg p-8 max-w-md w-full text-center">
+      <h3 id="donateTitle" class="text-2xl font-bold mb-4" style="font-family:'Playfair Display',serif;">Support Our Work</h3>
+      <p class="text-slate-700">Send donations directly via bank transfer:</p>
+      <p class="mt-2 font-bold">Guarantee Trust Bank</p>
+      <p>Account Name: Culture Art Academy</p>
+      <p>Account Number: <span id="accountNumber">0254620208</span></p>
+      <button type="button" onclick="copyAccountNumber()" class="mt-4 px-4 py-2 bg-green-600 text-white rounded-lg">Copy Account Number</button>
+      <p class="mt-4 bg-yellow-100 border-l-4 border-yellow-500 text-slate-800 p-3 rounded">
+        After your transfer, please send an email to
+        <a href="mailto:culturearta@gmail.com" class="text-indigo-600 font-semibold">culturearta@gmail.com</a>
+        to let us know you donated.
       </p>
-
-      <div class="mt-6 rounded-2xl bg-[#faf7f2] border border-black/10 p-5 space-y-3">
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-[#5f584e]">Bank</span>
-          <span class="font-semibold text-[#181614]">Guaranty Trust Bank (GTBank)</span>
-        </div>
-        <div class="flex items-center justify-between text-sm border-t border-black/5 pt-3">
-          <span class="text-[#5f584e]">Account Name</span>
-          <span class="font-semibold text-[#181614]">Culture Art Academy</span>
-        </div>
-        <div class="flex items-center justify-between border-t border-black/5 pt-3">
-          <span class="text-sm text-[#5f584e]">Account Number</span>
-          <span class="font-mono-meta text-base sm:text-lg font-bold tracking-wider text-[#181614]">0254620208</span>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        data-copy="0254620208"
-        data-copy-msg="GTBank account number 0254620208 copied!"
-        class="mt-5 btn btn-primary w-full"
-      >
-        Copy Account Number
-      </button>
-
-      <div class="mt-5 rounded-xl bg-[#f3c158]/18 border border-[#e29e1d]/35 p-4 text-xs sm:text-sm text-[#3d3528] leading-relaxed">
-        After completing your transfer, please notify us at
-        <a href="mailto:culturearta@gmail.com?subject=Donation%20Confirmation%20%E2%80%94%20Culture%20Art%20Academy" class="font-semibold text-[#1f3b63] underline">culturearta@gmail.com</a>
-        so we can personally acknowledge your generosity.
-      </div>
+      <button type="button" onclick="document.getElementById('donateModal').classList.add('hidden')" class="mt-4 px-4 py-2 bg-red-500 text-white rounded-lg">Close</button>
     </div>
   </div>
 
-  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Collect all gallery image sources for modal browsing
+    let gallerySources = [];
+    document.querySelectorAll('img[onclick^="openImageModal"]').forEach(img => gallerySources.push(img.getAttribute('src')));
+    let currentIndex = 0;
+
+    function openImageModal(src) {
+      currentIndex = gallerySources.indexOf(src);
+      document.getElementById('modalImage').src = src;
+      document.getElementById('imageModal').classList.remove('hidden');
+      document.getElementById('closeImageModal').focus();
+    }
+    function closeImageModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+    }
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % gallerySources.length;
+      document.getElementById('modalImage').src = gallerySources[currentIndex];
+    }
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + gallerySources.length) % gallerySources.length;
+      document.getElementById('modalImage').src = gallerySources[currentIndex];
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const isOpen = !document.getElementById('imageModal').classList.contains('hidden');
+      if (!isOpen) return;
+      if (event.key === 'Escape') closeImageModal();
+      if (event.key === 'ArrowRight') nextImage();
+      if (event.key === 'ArrowLeft') prevImage();
+    });
+
+    function copyAccountNumber() {
+      const accountNumber = document.getElementById('accountNumber').textContent;
+      navigator.clipboard.writeText(accountNumber);
+      alert('Account number copied to clipboard!');
+    }
+  </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+

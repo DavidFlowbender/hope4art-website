@@ -3,1246 +3,344 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Culture Art Academy &amp; Hope 4 Art Foundation — Lagos</title>
-  <meta name="description" content="Based in FESTAC Town, Lagos, Culture Art Academy and Hope 4 Art Foundation empower youth and communities through art education, exhibitions, residencies, and outreach." />
-  <meta property="og:title" content="Culture Art Academy — Where Creativity Empowers Community" />
-  <meta property="og:description" content="Workshops, exhibitions, residencies, and community outreach turning talent into lasting impact across Lagos." />
+  <title>Culture Art Academy - Lagos</title>
+  <meta name="description" content="Culture Art Academy in Lagos empowers communities through art education, exhibitions, and outreach programs." />
+  <meta property="og:title" content="Culture Art Academy - Lagos" />
+  <meta property="og:description" content="Workshops, exhibitions, and outreach that turn talent into impact." />
   <meta property="og:image" content="LOGO.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Culture Art Academy" />
   <link rel="icon" href="LOGO.jpg" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80&w=1600&auto=format&fit=crop') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    .overlay-bg { background-color: rgba(255, 255, 255, 0.85); }
+    .paint-hover:hover { box-shadow: 0 0 20px rgba(249,115,22,.7); transform: translateY(-2px) scale(1.02); }
+    .heading-splash { position: relative; display: inline-block; padding: 0.5rem 1rem; font-family: "Playfair Display", serif; }
+    .heading-splash::before {
+      content: ""; position: absolute; inset: -10px;
+      background: url('https://www.transparenttextures.com/patterns/splatter.png'), linear-gradient(135deg,#ff0080,#ff8c00,#40e0d0);
+      background-blend-mode: screen; background-size: cover; opacity: .7; z-index: -1; border-radius: 12px; filter: blur(1px);
+    }
+    .logo-img { height: 48px; width: auto; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .bounce-icon { animation: bounce 1.5s infinite; }
+  </style>
 </head>
-<body>
+<body class="text-slate-800">
 
-  <!-- ====================================================================
-       SITE HEADER
-       ==================================================================== -->
-  <header id="siteHeader" class="site-header">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3 group shrink-0">
-        <div class="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full overflow-hidden ring-2 ring-[#f3c158]/60 group-hover:ring-[#f3c158] transition">
-          <img src="LOGO.jpg" alt="" class="h-full w-full object-cover" />
-        </div>
-        <div class="leading-tight">
-          <span class="block font-display text-lg sm:text-2xl font-semibold text-[#f7f3ec] tracking-tight whitespace-nowrap">Culture Art Academy</span>
-          <span class="block font-mono-meta text-[0.62rem] text-[#f3c158]/90" aria-hidden="true">Lagos · Est. 2017</span>
-        </div>
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-indigo-700 via-orange-600 to-green-600 shadow overlay-bg">
+    <div class="mx-auto max-w-7xl px-4 flex items-center justify-between h-16 text-white">
+      <a href="#home" class="flex items-center gap-2">
+        <img src="LOGO.jpg" alt="Culture Art Academy Logo" class="logo-img rounded-full">
+        <span class="text-xl font-bold" style="font-family: 'Playfair Display', serif;">Culture Art Academy</span>
       </a>
-
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#studio-works" class="nav-link">Artwork</a>
-        <a href="events.html" class="nav-link">Events &amp; Exhibitions</a>
-        <a href="#programs" class="nav-link">Programs</a>
-        <a href="#get-involved" class="nav-link">Get Involved</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <button type="button" data-open-modal="donateModal" class="btn btn-primary btn-sm">
-          <span>Support Us</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </button>
+      <nav class="hidden md:flex gap-6 font-medium">
+        <a href="#about" class="hover:text-yellow-400">About</a>
+        <a href="events.html" class="hover:text-yellow-400">Events</a>
+        <a href="#programs" class="hover:text-yellow-400">Programs</a>
+        <a href="#get-involved" class="hover:text-yellow-400">Get Involved</a>
+        <a href="#contact" class="hover:text-yellow-400">Contact</a>
+        <button onclick="document.getElementById('donateModal').classList.remove('hidden')" class="rounded-lg bg-yellow-400 px-3 py-1 text-black font-semibold">Donate</button>
       </nav>
-
-      <!-- Mobile Menu Trigger -->
-      <div class="flex items-center gap-2.5 lg:hidden shrink-0">
-        <button type="button" data-open-modal="donateModal" class="hidden sm:inline-flex btn btn-primary btn-sm">Donate</button>
-        <button
-          id="openMobileMenu"
-          type="button"
-          class="h-10 w-10 rounded-full border border-white/25 bg-white/10 text-white flex items-center justify-center backdrop-blur-md"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="mobileDrawer"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- Mobile Full-Screen Drawer -->
-  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="LOGO.jpg" alt="Culture Art Academy" class="h-10 w-10 rounded-full object-cover ring-2 ring-[#f3c158]/60" />
-        <span class="font-display text-xl text-white font-semibold">Culture Art Academy</span>
-      </div>
-      <button
-        id="closeMobileMenu"
-        type="button"
-        class="h-10 w-10 rounded-full border border-white/25 text-white flex items-center justify-center"
-        aria-label="Close navigation menu"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-
-    <nav class="flex flex-col gap-5 my-8" aria-label="Mobile Menu Links">
-      <a href="#about" class="font-display text-4xl text-white hover:text-[#f3c158] transition">About &amp; Foundation</a>
-      <a href="#studio-works" class="font-display text-4xl text-white hover:text-[#f3c158] transition">Studio Artwork</a>
-      <a href="events.html" class="font-display text-4xl text-[#f3c158] hover:text-white transition">Events &amp; Exhibitions &rarr;</a>
-      <a href="#programs" class="font-display text-4xl text-white hover:text-[#f3c158] transition">Programs</a>
-      <a href="#get-involved" class="font-display text-4xl text-white hover:text-[#f3c158] transition">Get Involved</a>
-      <a href="#contact" class="font-display text-4xl text-white hover:text-[#f3c158] transition">Contact</a>
-    </nav>
-
-    <div class="border-t border-white/15 pt-5 flex flex-col gap-3">
-      <button type="button" data-open-modal="donateModal" class="btn btn-primary w-full">Support via Bank Transfer</button>
-      <p class="font-mono-meta text-center text-[#b8afa2]">FESTAC Town, Lagos · culturearta@gmail.com</p>
-    </div>
-  </div>
-
-  <!-- ====================================================================
-       CINEMATIC HERO STAGE
-       ==================================================================== -->
-  <main>
-  <section id="home" class="hero-stage">
-    <!-- Crossfading Authentic Artwork & Community Backdrops -->
-    <div class="hero-backdrop" aria-hidden="true">
-      <div
-        class="hero-slide is-active"
-        data-hero-slide
-        data-caption="Featured Studio Canvas — Lagos Life · Culture Art Academy"
-        style="background-image: url('Our Artwork/Lagos life.jpg');"
-      ></div>
-      <div
-        class="hero-slide"
-        data-hero-slide
-        data-caption="Art Teachers Exhibition 3.0: Breathtaking — Fobally Art World Africa, Lekki"
-        style="background-image: url('assets/exhibitions/breathtaking/09-packed-gallery.jpg');"
-      ></div>
-      <div
-        class="hero-slide"
-        data-hero-slide
-        data-caption="Colours and Time · Group Art Exhibition 2026 — Culture Art Academy"
-        style="background-image: url('assets/exhibitions/colours-and-time/04-typewriter-to-digital.jpg');"
-      ></div>
-      <div
-        class="hero-slide"
-        data-hero-slide
-        data-caption="Makoko Riverine Art Mentorship — With The Spotlight Naija"
-        style="background-image: url('Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/2.jpg');"
-      ></div>
-      <div class="hero-vignette"></div>
-    </div>
-
-    <div class="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-
-        <!-- Hero Editorial Copy -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-7">
-            <span class="h-2 w-2 rounded-full bg-[#f3c158] animate-pulse"></span>
-            <span class="font-mono-meta text-[#f7f3ec]">FESTAC Town, Lagos · Contemporary Art &amp; Outreach</span>
-          </div>
-
-          <h1 class="font-display text-5xl sm:text-6xl xl:text-[4.85rem] font-semibold leading-[1.03] tracking-tight text-[#f7f3ec]">
-            Where Creativity <span class="italic text-[#f3c158] font-medium">Empowers</span> Community.
-          </h1>
-
-          <p class="mt-6 text-base sm:text-lg text-[#d8d0c4] max-w-xl leading-relaxed">
-            Culture Art Academy &amp; the Hope 4 Art Foundation nurture artistic voice, preserve Nigerian cultural heritage,
-            and transform young lives across Lagos through exhibitions, residencies, and community outreach.
-          </p>
-
-          <div class="mt-9 flex flex-wrap items-center gap-3.5">
-            <a href="events.html" class="btn btn-primary">
-              <span>Explore Exhibitions</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#studio-works" class="btn btn-outline-light">View Studio Works</a>
-            <button type="button" data-open-modal="donateModal" class="btn btn-outline-light">Donate</button>
-          </div>
-
-          <!-- Slide Indicator & Caption -->
-          <div class="mt-12 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 max-w-xl">
-            <p id="heroSlideCaption" class="font-mono-meta text-[#b8afa2]">
-              Featured Studio Canvas — Lagos Life · Culture Art Academy
-            </p>
-            <div class="flex items-center gap-2" role="group" aria-label="Hero backdrop slides">
-              <button type="button" data-hero-dot class="h-1.5 w-8 rounded-full bg-[#f3c158] transition-all opacity-95" aria-label="Show Lagos Life painting" aria-pressed="true"></button>
-              <button type="button" data-hero-dot class="h-1.5 w-4 rounded-full bg-white/35 hover:bg-white/70 transition-all" aria-label="Show Art Teachers Exhibition 3.0 Breathtaking" aria-pressed="false"></button>
-              <button type="button" data-hero-dot class="h-1.5 w-4 rounded-full bg-white/35 hover:bg-white/70 transition-all" aria-label="Show Colours and Time Group Exhibition" aria-pressed="false"></button>
-              <button type="button" data-hero-dot class="h-1.5 w-4 rounded-full bg-white/35 hover:bg-white/70 transition-all" aria-label="Show Makoko Riverine Outreach" aria-pressed="false"></button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Floating Curated Triptych Showcase -->
-        <div class="lg:col-span-5 hidden sm:grid grid-cols-12 gap-4 items-center">
-          <div
-            class="col-span-7 hero-art-card aspect-[3/4] cursor-pointer"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="Our Artwork/Sisi.jpg"
-            data-lightbox-title="Sisi — Royal Ink &amp; Pattern Study"
-            data-lightbox-collection="Featured Hero Works"
-            data-lightbox-group="hero-featured"
-          >
-            <img src="Our Artwork/Sisi.jpg" alt="Sisi artwork by Culture Art Academy" />
-            <div class="artwork-caption">
-              <span class="font-mono-meta text-[#f3c158] block">Cat. 01</span>
-              <span class="font-display text-xl font-semibold">Sisi</span>
-            </div>
-          </div>
-
-          <div class="col-span-5 flex flex-col gap-4">
-            <div
-              class="hero-art-card aspect-[4/5] cursor-pointer"
-              role="button"
-              tabindex="0"
-              data-lightbox-src="Our Artwork/Music.jpg"
-              data-lightbox-title="Music — Rhythms in Colour"
-              data-lightbox-collection="Featured Hero Works"
-              data-lightbox-group="hero-featured"
-            >
-              <img src="Our Artwork/Music.jpg" alt="Music painting by Augustine Ekhaiyeme" />
-              <div class="artwork-caption">
-                <span class="font-mono-meta text-[#f3c158] block">Cat. 02</span>
-                <span class="font-display text-lg font-semibold">Music</span>
-              </div>
-            </div>
-
-            <div
-              class="hero-art-card aspect-square cursor-pointer"
-              role="button"
-              tabindex="0"
-              data-lightbox-src="Our Artwork/Ilu.jpg"
-              data-lightbox-title="Ilu — Talking Drummers Mixed-Media"
-              data-lightbox-collection="Featured Hero Works"
-              data-lightbox-group="hero-featured"
-            >
-              <img src="Our Artwork/Ilu.jpg" alt="Ilu mixed-media collage artwork" />
-              <div class="artwork-caption">
-                <span class="font-mono-meta text-[#f3c158] block">Cat. 03</span>
-                <span class="font-display text-lg font-semibold">Ilu</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+  <!-- Hero -->
+  <section id="home" class="pt-24 pb-16 text-center text-white" style="background: url('https://images.unsplash.com/photo-1526401485004-2fda9f6d1f4b?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;">
+    <div class="max-w-3xl mx-auto bg-black/60 p-6 rounded-lg">
+      <h1 class="text-5xl font-bold heading-splash">Where Creativity Empowers Community</h1>
+      <p class="mt-4 text-lg opacity-90">Workshops, exhibitions & outreach that turn talent into impact.</p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <a href="events.html" class="bg-white text-indigo-700 px-4 py-2 rounded font-semibold">Explore Events</a>
+        <a href="#get-involved" class="bg-yellow-400 text-black px-4 py-2 rounded font-semibold">Get Involved</a>
+        <button type="button" onclick="document.getElementById('donateModal').classList.remove('hidden')" class="bg-green-600 text-white px-4 py-2 rounded font-semibold">Donate</button>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================
-       CULTURAL MARQUEE TICKER
-       ==================================================================== -->
-  <div class="marquee-band" aria-hidden="true">
-    <div class="marquee-track font-mono-meta">
-      <span>CULTURE ART ACADEMY · LAGOS <span class="marquee-dot"></span></span>
-      <span>ART TEACHERS EXHIBITION 3.0 · BREATHTAKING <span class="marquee-dot"></span></span>
-      <span>COLOURS AND TIME · GROUP EXHIBITION <span class="marquee-dot"></span></span>
-      <span>HOPE 4 ART FOUNDATION · EST. 2017 <span class="marquee-dot"></span></span>
-      <span>ART RESIDENCY PROGRAMME <span class="marquee-dot"></span></span>
-      <span>ANNUAL SUMMER ART CAMP · AUG 1–31 <span class="marquee-dot"></span></span>
-      <span>CULTURE ART ACADEMY · LAGOS <span class="marquee-dot"></span></span>
-      <span>ART TEACHERS EXHIBITION 3.0 · BREATHTAKING <span class="marquee-dot"></span></span>
-      <span>COLOURS AND TIME · GROUP EXHIBITION <span class="marquee-dot"></span></span>
-      <span>HOPE 4 ART FOUNDATION · EST. 2017 <span class="marquee-dot"></span></span>
-      <span>ART RESIDENCY PROGRAMME <span class="marquee-dot"></span></span>
-      <span>ANNUAL SUMMER ART CAMP · AUG 1–31 <span class="marquee-dot"></span></span>
-    </div>
-  </div>
-
-  <!-- ====================================================================
-       ABOUT & HOPE 4 ART FOUNDATION
-       ==================================================================== -->
-  <section id="about" class="py-24 sm:py-32">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-
-        <!-- Story & Founder Editorial Column -->
-        <div class="lg:col-span-7" data-reveal>
-          <span class="eyebrow">Our Story &amp; Ethos</span>
-          <h2 class="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-[#181614]">
-            Bridging heritage &amp; contemporary expression in Lagos.
-          </h2>
-
-          <p class="mt-7 text-base sm:text-lg text-[#454039] leading-relaxed">
-            Based in <strong>FESTAC Town, Lagos</strong>, Culture Art Academy nurtures emerging talent and preserves
-            cultural identity through structured art education, museum exhibitions, and grassroots community projects.
-            Founded by artist and educator <strong>Augustine Ekhaiyeme</strong>, the academy connects Nigerian artistic
-            tradition with contemporary visual storytelling.
-          </p>
-
-          <p class="mt-5 text-base sm:text-lg text-[#454039] leading-relaxed">
-            We partner with schools, galleries, local governments, conservation organizations, and cultural bodies—including
-            <em>Fobally Art World Africa</em>, the <em>National Council for Arts and Culture</em>, <em>Amuwo Odofin Local Government</em>,
-            the <em>Nigerian Conservation Foundation</em>, and <em>The Spotlight Naija</em>—to spark meaningful dialogue on identity,
-            sustainability, and youth empowerment.
-          </p>
-
-          <!-- Authentic Photo Pair -->
-          <div class="mt-10 grid sm:grid-cols-2 gap-5">
-            <figure class="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
-              <div class="aspect-[4/3] overflow-hidden">
-                <img
-                  src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/1.jpg"
-                  alt="Founder Augustine Ekhaiyeme during outreach collaboration with The Spotlight Naija"
-                  class="w-full h-full object-cover object-top hover:scale-105 transition duration-700"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption class="px-4 py-3 text-xs text-[#5f584e] flex items-center justify-between gap-3">
-                <span>Founder &amp; outreach partner</span>
-                <span class="font-mono-meta text-[#a83b19] shrink-0">Outreach</span>
-              </figcaption>
-            </figure>
-
-            <figure class="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
-              <div class="aspect-[4/3] overflow-hidden">
-                <img
-                  src="Art Teachers Exhibition - maiden edition/5.jpg"
-                  alt="Curated exhibition hall featuring wildlife and figurative Nigerian canvases"
-                  class="w-full h-full object-cover hover:scale-105 transition duration-700"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption class="px-4 py-3 text-xs text-[#5f584e] flex items-center justify-between gap-3">
-                <span>Art Teachers Exhibition showcase</span>
-                <span class="font-mono-meta text-[#196b4b] shrink-0">Curated</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- Hope 4 Art Foundation Distinguished Pillar Card -->
-        <aside class="lg:col-span-5 lg:sticky lg:top-28" data-reveal="right" data-reveal-delay="120">
-          <div class="relative overflow-hidden rounded-3xl bg-[#11100e] text-[#f7f3ec] p-8 sm:p-10 shadow-2xl border border-white/10">
-            <div class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#e29e1d]/15 blur-3xl pointer-events-none"></div>
-
-            <span class="eyebrow eyebrow--gold">Our Outreach Arm</span>
-            <h3 class="mt-4 font-display text-3xl sm:text-4xl font-semibold text-white">
-              Hope 4 Art Foundation
-            </h3>
-            <p class="mt-1 font-mono-meta text-[#f3c158]">Established 2017 · Lagos, Nigeria</p>
-
-            <p class="mt-5 text-sm sm:text-base text-[#cfc7ba] leading-relaxed">
-              Created to reach underserved and riverine youth with the tools, guidance, and creative confidence to
-              reimagine their future through visual art.
-            </p>
-
-            <div class="mt-7 space-y-4 border-t border-white/12 pt-6">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-1 h-7 w-7 shrink-0 rounded-full bg-[#e29e1d]/20 text-[#f3c158] flex items-center justify-center font-mono-meta text-[0.65rem]">01</span>
-                <div>
-                  <h4 class="font-semibold text-white text-sm">Art Supplies &amp; Mentorship</h4>
-                  <p class="text-xs sm:text-sm text-[#b8afa2]">Equipping disadvantaged young creatives with brushes, canvases, and hands-on instruction.</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3.5">
-                <span class="mt-1 h-7 w-7 shrink-0 rounded-full bg-[#c84b24]/25 text-[#f79d7c] flex items-center justify-center font-mono-meta text-[0.65rem]">02</span>
-                <div>
-                  <h4 class="font-semibold text-white text-sm">Community Outreach &amp; Talks</h4>
-                  <p class="text-xs sm:text-sm text-[#b8afa2]">Bringing transformative workshops directly into schools and communities like Makoko.</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3.5">
-                <span class="mt-1 h-7 w-7 shrink-0 rounded-full bg-[#196b4b]/30 text-[#7fe0b6] flex items-center justify-center font-mono-meta text-[0.65rem]">03</span>
-                <div>
-                  <h4 class="font-semibold text-white text-sm">Platforms for Exhibitions</h4>
-                  <p class="text-xs sm:text-sm text-[#b8afa2]">Giving youth and art educators museum-worthy spaces to share their stories.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href="events.html#foundation-events" class="btn btn-primary btn-sm">See Foundation Impact</a>
-              <button type="button" data-open-modal="donateModal" class="btn btn-outline-light btn-sm">Fund Art Supplies</button>
-            </div>
-          </div>
-        </aside>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       ARCHITECTURAL IMPACT STRIP
-       ==================================================================== -->
-  <section id="impact" class="dark-section py-20 border-y border-white/10">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14" data-reveal>
-        <div>
-          <span class="eyebrow eyebrow--gold">Impact at a Glance</span>
-          <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-white">
-            Turning creative spark into measurable legacy.
-          </h2>
-        </div>
-        <p class="text-sm sm:text-base text-[#b8afa2] max-w-md">
-          From museum exhibition halls in Ajao Estate to classrooms in Amuwo Odofin and riverine communities in Makoko.
+  <!-- About + Foundation corner card -->
+  <section id="about" class="py-16 overlay-bg">
+    <div class="mx-auto max-w-6xl px-4 grid gap-8 md:grid-cols-[2fr_1fr] items-start">
+      <div>
+        <h2 class="text-3xl text-indigo-700 mb-4 font-bold heading-splash">About Culture Art Academy</h2>
+        <p class="text-slate-700 leading-relaxed">
+          Based in FESTAC Town, Lagos, Culture Art Academy nurtures talent and preserves cultural identity through art
+          education, exhibitions, and community projects. Founded by Augustine Ekhaiyeme, we bridge tradition and
+          contemporary expression while empowering the next generation of creatives.
+        </p>
+        <p class="mt-4 text-slate-700">
+          We partner with schools, local governments, and cultural bodies to bring art into communities - sparking
+          dialogue on identity, environment, and youth empowerment.
         </p>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/12 rounded-2xl overflow-hidden border border-white/12" data-reveal="scale">
-        <div class="bg-[#151411] p-7 sm:p-9">
-          <span class="font-mono-meta text-[#b8afa2]">Established</span>
-          <p class="mt-3 font-display text-5xl sm:text-6xl font-semibold text-[#f3c158]" data-count-to="2017">2017</p>
-          <p class="mt-2 text-xs sm:text-sm text-[#a69d90]">Years of continuous youth art education &amp; cultural advocacy.</p>
-        </div>
-
-        <div class="bg-[#151411] p-7 sm:p-9">
-          <span class="font-mono-meta text-[#b8afa2]">Curated Archive</span>
-          <p class="mt-3 font-display text-5xl sm:text-6xl font-semibold text-white" data-count-to="11" data-count-suffix="+">11+</p>
-          <p class="mt-2 text-xs sm:text-sm text-[#a69d90]">Flagship exhibitions, competitions, camps, and community series.</p>
-        </div>
-
-        <div class="bg-[#151411] p-7 sm:p-9">
-          <span class="font-mono-meta text-[#b8afa2]">Annual Camp</span>
-          <p class="mt-3 font-display text-5xl sm:text-6xl font-semibold text-[#f3c158]">Aug 1–31</p>
-          <p class="mt-2 text-xs sm:text-sm text-[#a69d90]">A full month of mentored holiday studio immersion every year.</p>
-        </div>
-
-        <div class="bg-[#151411] p-7 sm:p-9">
-          <span class="font-mono-meta text-[#b8afa2]">Footprint</span>
-          <p class="mt-3 font-display text-5xl sm:text-6xl font-semibold text-white">Lagos</p>
-          <p class="mt-2 text-xs sm:text-sm text-[#a69d90]">FESTAC Town, Lekki Phase 1, Amuwo Odofin, Ajao Estate &amp; Makoko.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       CURATED STUDIO ARTWORK PREVIEW ("FROM THE STUDIO")
-       ==================================================================== -->
-  <section id="studio-works" class="py-24 sm:py-32 bg-[#f4eee4]">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal>
-        <div>
-          <span class="eyebrow">Curated Studio Works</span>
-          <h2 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#181614]">
-            From the Studio Wall
-          </h2>
-          <p class="mt-3 text-[#524c44] max-w-xl">
-            Paintings, mixed-media collages, and ink portraits capturing the pulse of Lagos streets, rhythm, and African identity. Click any work to inspect in full-screen gallery view.
-          </p>
-        </div>
-        <a href="events.html#our-artwork" class="btn btn-dark shrink-0">
-          <span>Full Artwork Gallery</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <!-- Editorial Asymmetric Museum Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5" data-reveal>
-        <!-- Hero Wide Canvas: Lagos Life -->
-        <article
-          class="md:col-span-7 artwork-frame aspect-[16/11]"
-          role="button"
-          tabindex="0"
-          data-lightbox-src="Our Artwork/Lagos life.jpg"
-          data-lightbox-title="Lagos Life — Yellow Danfos &amp; Urban Pulse"
-          data-lightbox-collection="Studio Artwork Collection"
-          data-lightbox-group="studio-home"
-        >
-          <img src="Our Artwork/Lagos life.jpg" alt="Lagos Life painting depicting iconic yellow Lagos danfo buses and bustling street market" loading="lazy" />
-          <span class="artwork-zoom-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          </span>
-          <div class="artwork-caption">
-            <span class="font-mono-meta text-[#f3c158]">Painting · Lagos Series</span>
-            <h3 class="font-display text-2xl sm:text-3xl font-semibold mt-0.5">Lagos Life</h3>
-          </div>
-        </article>
-
-        <!-- Tall Portrait: Sisi -->
-        <article
-          class="md:col-span-5 artwork-frame aspect-[4/5] md:aspect-auto"
-          role="button"
-          tabindex="0"
-          data-lightbox-src="Our Artwork/Sisi.jpg"
-          data-lightbox-title="Sisi — Royal Ink &amp; Coral Pattern Study"
-          data-lightbox-collection="Studio Artwork Collection"
-          data-lightbox-group="studio-home"
-        >
-          <img src="Our Artwork/Sisi.jpg" alt="Sisi intricate red and indigo mosaic portrait with traditional coral beads" loading="lazy" />
-          <span class="artwork-zoom-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          </span>
-          <div class="artwork-caption">
-            <span class="font-mono-meta text-[#f3c158]">Ink &amp; Mosaic · Portrait</span>
-            <h3 class="font-display text-2xl sm:text-3xl font-semibold mt-0.5">Sisi</h3>
-          </div>
-        </article>
-
-        <!-- Bottom Row: 4 Equal Curated Pieces -->
-        <article
-          class="md:col-span-3 artwork-frame aspect-[4/5]"
-          role="button"
-          tabindex="0"
-          data-lightbox-src="Our Artwork/Ilu.jpg"
-          data-lightbox-title="Ilu — Talking Drummers Mixed-Media Collage"
-          data-lightbox-collection="Studio Artwork Collection"
-          data-lightbox-group="studio-home"
-        >
-          <img src="Our Artwork/Ilu.jpg" alt="Ilu Ankara textile collage depicting Yoruba talking drummers" loading="lazy" />
-          <span class="artwork-zoom-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          </span>
-          <div class="artwork-caption">
-            <span class="font-mono-meta text-[#f3c158]">Textile Mixed Media</span>
-            <h3 class="font-display text-2xl font-semibold">Ilu</h3>
-          </div>
-        </article>
-
-        <article
-          class="md:col-span-3 artwork-frame aspect-[4/5]"
-          role="button"
-          tabindex="0"
-          data-lightbox-src="Our Artwork/Music.jpg"
-          data-lightbox-title="Music — Flutist Study by Ekhaiyeme A."
-          data-lightbox-collection="Studio Artwork Collection"
-          data-lightbox-group="studio-home"
-        >
-          <img src="Our Artwork/Music.jpg" alt="Music portrait painting of a flutist in vibrant luminous hues" loading="lazy" />
-          <span class="artwork-zoom-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          </span>
-          <div class="artwork-caption">
-            <span class="font-mono-meta text-[#f3c158]">Canvas · Signed</span>
-            <h3 class="font-display text-2xl font-semibold">Music</h3>
-          </div>
-        </article>
-
-        <article
-          class="md:col-span-3 artwork-frame aspect-[4/5]"
-          role="button"
-          tabindex="0"
-          data-lightbox-src="Our Artwork/Omoge.jpg"
-          data-lightbox-title="Omoge — Contemporary Figurative Expression"
-          data-lightbox-collection="Studio Artwork Collection"
-          data-lightbox-group="studio-home"
-        >
-          <img src="Our Artwork/Omoge.jpg" alt="Omoge bold contemporary pop-African portrait" loading="lazy" />
-          <span class="artwork-zoom-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          </span>
-          <div class="artwork-caption">
-            <span class="font-mono-meta text-[#f3c158]">Contemporary</span>
-            <h3 class="font-display text-2xl font-semibold">Omoge</h3>
-          </div>
-        </article>
-
-        <article
-          class="md:col-span-3 artwork-frame aspect-[4/5]"
-          role="button"
-          tabindex="0"
-          data-lightbox-src="Our Artwork/Black and white.jpg"
-          data-lightbox-title="Black &amp; White — Chiaroscuro Portrait Study"
-          data-lightbox-collection="Studio Artwork Collection"
-          data-lightbox-group="studio-home"
-        >
-          <img src="Our Artwork/Black and white.jpg" alt="High-contrast black and white portrait artwork" loading="lazy" />
-          <span class="artwork-zoom-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          </span>
-          <div class="artwork-caption">
-            <span class="font-mono-meta text-[#f3c158]">Monochrome Study</span>
-            <h3 class="font-display text-2xl font-semibold">Black &amp; White</h3>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       FEATURED EXHIBITIONS (2026 FLAGSHIPS)
-       ==================================================================== -->
-  <section id="upcoming-events" class="py-24 sm:py-32">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-
-      <!-- Flagship 2026 Feature: Art Teachers Exhibition 3.0 — Breathtaking -->
-      <div class="editorial-card overflow-hidden" data-reveal>
-        <div class="grid lg:grid-cols-12">
-
-          <!-- Exhibition Dossier -->
-          <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between bg-white">
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#196b4b]/10 text-[#196b4b] font-mono-meta mb-5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#196b4b]"></span>
-                Flagship 2026 · Third Edition
-              </div>
-
-              <h2 class="font-display text-4xl sm:text-5xl font-semibold leading-[1.06] text-[#181614]">
-                Art Teachers Exhibition 3.0
-                <span class="block italic text-[#a83b19] font-medium mt-1">Breathtaking</span>
-              </h2>
-
-              <p class="mt-5 text-sm sm:text-base text-[#524c44] leading-relaxed">
-                Presented in partnership with <strong>Fobally Art World Africa</strong>, the third edition brought art
-                educators, collectors, students, and cultural leaders together in Lekki Phase 1 for two weeks of
-                paintings, sculpture, photography, and curatorial dialogue.
-              </p>
-
-              <dl class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-black/10 text-sm">
-                <div>
-                  <dt class="font-mono-meta text-[#5f584e]">Opening Day</dt>
-                  <dd class="mt-1 font-semibold text-[#181614]">May 2, 2026 · 2:00 PM</dd>
-                </div>
-                <div>
-                  <dt class="font-mono-meta text-[#5f584e]">Exhibition Run</dt>
-                  <dd class="mt-1 font-semibold text-[#181614]">May 3 – 16, 2026</dd>
-                </div>
-                <div class="sm:col-span-2">
-                  <dt class="font-mono-meta text-[#5f584e]">Venue</dt>
-                  <dd class="mt-1 font-semibold text-[#181614]">Fobally Art World Africa, 3 Obi Achebe Drive, Ikate, Lekki Phase 1, Lagos</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="mt-9 pt-6 border-t border-black/10">
-              <p class="text-xs italic text-[#5f584e] mb-5">
-                “Dedicated to nurturing creative talent and promoting artistic excellence across Nigeria.”
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <a href="events.html#breathtaking" class="btn btn-dark btn-sm">View 3.0 Gallery</a>
-                <a href="events.html" class="btn btn-outline-dark btn-sm">All Exhibitions &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Multi-Photo Exhibition Wall -->
-          <div class="lg:col-span-7 bg-[#151411] p-5 sm:p-7 grid grid-cols-2 gap-4">
-            <div
-              class="col-span-2 artwork-frame aspect-[16/9]"
-              role="button"
-              tabindex="0"
-              data-lightbox-src="assets/exhibitions/breathtaking/01-curatorial-tour.jpg"
-              data-lightbox-title="Founder Augustine Ekhaiyeme leading a gallery tour — Art Teachers Exhibition 3.0"
-              data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking"
-              data-lightbox-group="breathtaking-home"
-            >
-              <img src="assets/exhibitions/breathtaking/01-curatorial-tour.jpg" alt="Augustine Ekhaiyeme guiding a visitor through framed paintings and sculpture at Fobally Art World Africa" loading="lazy" />
-              <span class="artwork-zoom-badge" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              </span>
-            </div>
-
-            <div
-              class="artwork-frame aspect-[4/3]"
-              role="button"
-              tabindex="0"
-              data-lightbox-src="assets/exhibitions/breathtaking/02-artists-group-portrait.jpg"
-              data-lightbox-title="Participating art educators, guests, and young artists portrait"
-              data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking"
-              data-lightbox-group="breathtaking-home"
-            >
-              <img src="assets/exhibitions/breathtaking/02-artists-group-portrait.jpg" alt="Group portrait of exhibiting art teachers and attendees in the gallery" loading="lazy" />
-            </div>
-
-            <div
-              class="artwork-frame aspect-[4/3]"
-              role="button"
-              tabindex="0"
-              data-lightbox-src="assets/exhibitions/breathtaking/07-press-interview.jpg"
-              data-lightbox-title="Press spotlight &amp; artist conversation at Breathtaking 3.0"
-              data-lightbox-collection="Art Teachers Exhibition 3.0 — Breathtaking"
-              data-lightbox-group="breathtaking-home"
-            >
-              <img src="assets/exhibitions/breathtaking/07-press-interview.jpg" alt="Augustine Ekhaiyeme speaking during press coverage beside exhibited painting" loading="lazy" />
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Companion Recent Exhibitions: Colours and Time (2026) & 2nd Edition (2025) -->
-      <div class="mt-8 grid lg:grid-cols-2 gap-6" data-reveal data-reveal-delay="100">
-
-        <!-- Colours and Time (2026) -->
-        <article class="editorial-card overflow-hidden grid sm:grid-cols-12">
-          <div
-            class="sm:col-span-5 relative min-h-[220px] bg-[#181614] cursor-pointer overflow-hidden group"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="assets/exhibitions/colours-and-time/06-between-moments.jpg"
-            data-lightbox-title="Between Moments by Babatunde Daniel Atolagbe (2026) — Colours and Time"
-            data-lightbox-collection="Colours and Time — Group Art Exhibition"
-            data-lightbox-group="recent-shows-home"
-          >
-            <img
-              src="assets/exhibitions/colours-and-time/06-between-moments.jpg"
-              alt="Between Moments fine-art motion photograph in vibrant magenta from Colours and Time exhibition"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              loading="lazy"
-            />
-          </div>
-          <div class="sm:col-span-7 p-7 flex flex-col justify-between bg-white">
-            <div>
-              <span class="font-mono-meta text-[#a83b19]">2026 Group Exhibition</span>
-              <h3 class="mt-2 font-display text-3xl font-semibold text-[#181614]">Colours and Time</h3>
-              <p class="mt-2.5 text-sm text-[#524c44] leading-relaxed">
-                A thoughtful dialogue between fine-art photography and painting—exploring seasons, memory, analog-to-digital
-                passage, and motion through works by Babatunde Daniel Atolagbe, Augustine Ekhaiyeme, and fellow studio artists.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-black/10 flex items-center justify-between">
-              <span class="font-mono-meta text-[#5f584e]">10 Highlights</span>
-              <a href="events.html#colours-and-time" class="text-sm font-semibold text-[#181614] hover:text-[#a83b19] transition">Explore Exhibition &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Art Teachers Exhibition — 2nd Edition (Nov 2025) -->
-        <article class="editorial-card overflow-hidden grid sm:grid-cols-12">
-          <div
-            class="sm:col-span-5 relative min-h-[220px] bg-[#181614] cursor-pointer overflow-hidden group"
-            role="button"
-            tabindex="0"
-            data-lightbox-src="Art Teachers Exhibition - second edition/5.jpeg"
-            data-lightbox-title="Freedom of Expression — Art Teachers Exhibition (2nd Edition, Nov 2025)"
-            data-lightbox-collection="Art Teachers Exhibition — 2nd Edition"
-            data-lightbox-group="recent-shows-home"
-          >
-            <img
-              src="Art Teachers Exhibition - second edition/5.jpeg"
-              alt="Guests viewing canvases and sculpture at CRIMMD Museum of Nigerian History"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              loading="lazy"
-            />
-          </div>
-          <div class="sm:col-span-7 p-7 flex flex-col justify-between bg-white">
-            <div>
-              <span class="font-mono-meta text-[#196b4b]">Nov 29, 2025 · CRIMMD Museum</span>
-              <h3 class="mt-2 font-display text-3xl font-semibold text-[#181614]">Freedom of Expression</h3>
-              <p class="mt-2.5 text-sm text-[#524c44] leading-relaxed">
-                The second edition of the Art Teachers Exhibition hosted at CRIMMD Museum of Nigerian History, Ajao Estate—spotlighting
-                bold sculptural busts, acrylic canvases, and educators’ creative voices.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-black/10 flex items-center justify-between">
-              <span class="font-mono-meta text-[#5f584e]">2nd Edition</span>
-              <a href="events.html#teachers-second" class="text-sm font-semibold text-[#181614] hover:text-[#a83b19] transition">View Gallery &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       SIGNATURE PROGRAMS
-       ==================================================================== -->
-  <section id="programs" class="py-24 sm:py-32 bg-[#f4eee4]">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="max-w-2xl" data-reveal>
-        <span class="eyebrow">Creative Programmes</span>
-        <h2 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#181614]">
-          Structured spaces where talent matures.
-        </h2>
-        <p class="mt-4 text-[#524c44]">
-          Year-round residencies for dedicated artists and vibrant seasonal camps for children and teenagers across Lagos.
+      <!-- Corner card: Hope 4 Art Foundation (brief mention only) -->
+      <aside class="p-5 bg-white/90 rounded-xl shadow paint-hover">
+        <h3 class="text-lg font-semibold text-orange-600" style="font-family:'Playfair Display',serif;">Hope 4 Art Foundation</h3>
+        <p class="text-sm text-slate-700 mt-1">
+          Established in 2017 to reach disadvantaged youths with art education, mentorship and materials.
         </p>
+        <ul class="text-sm mt-3 list-disc ml-5 text-slate-700">
+          <li>Art supplies & mentorship</li>
+          <li>Community outreach & talks</li>
+          <li>Platforms for exhibitions</li>
+        </ul>
+        <p class="mt-3 text-xs text-slate-600">Focused on impact - learn more through our events.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section id="impact" class="py-12 overlay-bg">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center">
+        <h2 class="text-3xl text-green-700 font-bold heading-splash">Impact at a Glance</h2>
+        <p class="mt-3 text-slate-700">A quick snapshot of where and how we serve.</p>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="bg-white rounded-xl shadow p-5 text-center paint-hover">
+          <p class="text-sm text-slate-500">Established</p>
+          <p class="text-2xl font-semibold text-indigo-700">2017</p>
+        </div>
+        <div class="bg-white rounded-xl shadow p-5 text-center paint-hover">
+          <p class="text-sm text-slate-500">Focus</p>
+          <p class="text-2xl font-semibold text-orange-600">Youth Art Education</p>
+        </div>
+        <div class="bg-white rounded-xl shadow p-5 text-center paint-hover">
+          <p class="text-sm text-slate-500">Reach</p>
+          <p class="text-2xl font-semibold text-green-700">Schools & Communities in Lagos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs (Home) -->
+  <section id="programs" class="py-16 overlay-bg">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center">
+        <h2 class="text-3xl text-indigo-700 font-bold heading-splash">Programs</h2>
+        <p class="mt-3 text-slate-700">A glimpse into our key creative programmes</p>
       </div>
 
-      <div class="mt-14 grid lg:grid-cols-2 gap-8">
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
         <!-- Art Residency Programme -->
-        <article class="editorial-card overflow-hidden flex flex-col" data-reveal>
-          <div class="relative aspect-[16/10] overflow-hidden bg-[#181614]">
+        <article class="bg-white rounded-xl shadow overflow-hidden paint-hover">
+          <div class="grid grid-cols-[110px_1fr] items-center gap-4 p-4">
             <img
-              src="residency.jpg"
-              alt="Resident artist sketching a talking drummer figure on large canvas inside the studio"
-              class="w-full h-full object-cover hover:scale-105 transition duration-700"
+              src="residency.jpg?q=80&w=300&auto=format&fit=crop"
+              alt="Artist residency studio"
+              class="w-[110px] h-[90px] object-cover rounded-lg"
               loading="lazy"
+              width="220"
+              height="180"
             />
-            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#11100e]/80 backdrop-blur-md text-[#f3c158] font-mono-meta">
-              Emerging &amp; Established Artists
-            </span>
-          </div>
-
-          <div class="p-8 sm:p-10 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="font-display text-3xl sm:text-4xl font-semibold text-[#181614]">Art Residency Programme</h3>
-              <p class="mt-3 text-[#524c44] leading-relaxed">
-                Focused creative immersion offering dedicated studio access, peer critique, mentorship, and community
-                collaboration—culminating in an open studio showcase.
+              <h3 class="text-xl font-semibold text-orange-600" style="font-family:'Playfair Display',serif;">Art Residency Programme</h3>
+              <p class="text-sm text-slate-700 mt-1">
+                Creative immersion for emerging & established artists with studio access, mentorship,
+                and collaboration - culminating in an open studio or mini showcase.
               </p>
-
-              <ul class="mt-6 space-y-2.5 text-sm text-[#3d3832]">
-                <li class="flex items-center gap-2.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#c84b24]"></span>
-                  Dedicated studio workspace &amp; guided artistic feedback
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#c84b24]"></span>
-                  Collaborative community engagement projects
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#c84b24]"></span>
-                  Culminating open studio exhibition &amp; talks
-                </li>
+              <ul class="text-sm text-slate-600 mt-2 list-disc ml-4">
+                <li>Studio access & guided feedback</li>
+                <li>Community engagement</li>
+                <li>Open studio presentations</li>
               </ul>
-            </div>
-
-            <div class="mt-8 pt-6 border-t border-black/10 flex items-center justify-between gap-4">
-              <span class="font-mono-meta text-[#5f584e]">FESTAC Studio · Open Calls</span>
-              <button
-                type="button"
-                data-open-modal="inquireModal"
-                data-modal-topic="Art Residency Programme"
-                class="btn btn-outline-dark btn-sm"
-              >
-                Inquire to Join
-              </button>
             </div>
           </div>
         </article>
 
         <!-- Summer Art Camp -->
-        <article class="editorial-card overflow-hidden flex flex-col" data-reveal data-reveal-delay="120">
-          <div class="relative aspect-[16/10] overflow-hidden bg-[#181614]">
+        <article class="bg-white rounded-xl shadow overflow-hidden paint-hover">
+          <div class="grid grid-cols-[110px_1fr] items-center gap-4 p-4">
             <img
-              src="summercamp.jpg"
-              alt="Young Summer Art Camp graduates proudly presenting their framed portrait drawings on stage"
-              class="w-full h-full object-cover object-top hover:scale-105 transition duration-700"
+              src="summercamp.jpg?q=80&w=300&auto=format&fit=crop"
+              alt="Summer art camp activity"
+              class="w-[110px] h-[90px] object-cover rounded-lg"
               loading="lazy"
+              width="220"
+              height="180"
             />
-            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#196b4b] text-white font-mono-meta">
-              Annually · August 1 – 31
-            </span>
-          </div>
-
-          <div class="p-8 sm:p-10 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="font-display text-3xl sm:text-4xl font-semibold text-[#181614]">Summer Art Camp</h3>
-              <p class="mt-3 text-[#524c44] leading-relaxed">
-                A joyful, hands-on holiday studio for children and teens exploring drawing, painting, crafts, murals,
-                illustration, and creative storytelling alongside practicing artists.
+              <h3 class="text-xl font-semibold text-green-700" style="font-family:'Playfair Display',serif;">Summer Art Camp</h3>
+              <p class="text-sm text-slate-700 mt-1">
+                Fun, supportive holiday studio for children & teens - drawing, painting, crafts, murals,
+                illustration, and creative storytelling with professional guidance.
               </p>
-
-              <ul class="mt-6 space-y-2.5 text-sm text-[#3d3832]">
-                <li class="flex items-center gap-2.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#196b4b]"></span>
-                  Hands-on multi-medium training &amp; lasting friendships
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#196b4b]"></span>
-                  Guided personally by professional Lagos artists
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#196b4b]"></span>
-                  <strong>Holds every year from August 1 to August 31</strong>
-                </li>
+              <ul class="text-sm text-slate-600 mt-2 list-disc ml-4">
+                <li>Hands-on learning & new friendships</li>
+                <li>Guided by professional artists</li>
+                <li><strong>Holds annually: Aug 1-31</strong></li>
               </ul>
-            </div>
-
-            <div class="mt-8 pt-6 border-t border-black/10 flex items-center justify-between gap-4">
-              <span class="font-mono-meta text-[#196b4b]">Children &amp; Teens</span>
-              <button
-                type="button"
-                data-open-modal="inquireModal"
-                data-modal-topic="Summer Art Camp Registration"
-                class="btn btn-dark btn-sm"
-              >
-                Register Interest
-              </button>
             </div>
           </div>
         </article>
       </div>
+    </div>
+  </section>
 
-      <!-- Community Outreach Mini-Strip -->
-      <div class="mt-16" data-reveal>
-        <div class="flex items-center justify-between mb-6">
-          <span class="font-mono-meta text-[#5f584e]">Featured Outreach &amp; Competitions</span>
-          <a href="events.html" class="text-sm font-semibold text-[#a83b19] hover:underline">Explore all 11 collections &rarr;</a>
+  <!-- Latest Event -->
+  <section id="upcoming-events" class="py-16 overlay-bg">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center">
+        <h2 class="text-3xl text-orange-600 font-bold heading-splash">Latest Event</h2>
+        <p class="mt-3 text-slate-700">The Art Teachers Exhibition - second edition has taken place. Thank you to every artist and guest who made it unforgettable.</p>
+      </div>
+
+      <div class="mt-8 bg-white/90 rounded-2xl shadow-lg p-6 md:p-10 text-left relative paint-hover">
+        <span class="absolute -top-3 left-6 bg-green-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Recently Held</span>
+        <div class="grid gap-8 md:grid-cols-[1.2fr_1fr] items-center">
+          <div>
+            <h3 class="text-2xl font-bold text-indigo-700 mt-2" style="font-family:'Playfair Display',serif;">
+              Art Teachers Exhibition - <span class="text-orange-600">Freedom of Expression</span>
+            </h3>
+            <p class="mt-3 text-slate-700 leading-relaxed">
+              The second edition of the Art Teachers Exhibition celebrated the dedication, creativity, and artistic identity
+              of teachers, instructors, and mentors who inspire others in the visual arts.
+            </p>
+            <ul class="mt-4 list-disc ml-5 text-slate-700 text-sm">
+              <li><strong>Date:</strong> November 29th, 2025</li>
+              <li><strong>Venue:</strong> CRIMMD Museum of Nigerian History, Ajao Estate, Lagos</li>
+              <li><strong>Theme:</strong> Freedom of Expression</li>
+              <li><strong>Edition:</strong> Second</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href="events.html#teachers-second" class="bg-indigo-700 text-white px-4 py-2 rounded font-semibold">View Full Gallery</a>
+              <a href="events.html" class="bg-yellow-400 text-black px-4 py-2 rounded font-semibold">All Events</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <img src="Art Teachers Exhibition - second edition/1.jpeg" alt="Art Teachers Exhibition second edition highlight 1" class="rounded-lg h-28 w-full object-cover" loading="lazy" width="220" height="180">
+            <img src="Art Teachers Exhibition - second edition/2.jpeg" alt="Art Teachers Exhibition second edition highlight 2" class="rounded-lg h-28 w-full object-cover" loading="lazy" width="220" height="180">
+            <img src="Art Teachers Exhibition - second edition/3.jpeg" alt="Art Teachers Exhibition second edition highlight 3" class="rounded-lg h-28 w-full object-cover" loading="lazy" width="220" height="180">
+          </div>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-5">
-          <a href="events.html#spotlight" class="group relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#181614] border border-black/10 block">
-            <img
-              src="Collaboration with The SPotlight Naija to teach art and mentor children at the the Makoko Riverine community in Lagos/2.jpg"
-              alt="Children cheering at Makoko Riverine art mentoring camp"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              loading="lazy"
-            />
-            <div class="artwork-caption">
-              <span class="font-mono-meta text-[#f3c158]">With The Spotlight Naija</span>
-              <h4 class="font-display text-2xl font-semibold mt-0.5">Makoko Riverine Project</h4>
-            </div>
-          </a>
-
-          <a href="events.html#amuwo" class="group relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#181614] border border-black/10 block">
-            <img
-              src="Amuwo Secondary School Art Competition/1.jpg"
-              alt="Students receiving certificates at Amuwo Secondary School Art Competition"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              loading="lazy"
-            />
-            <div class="artwork-caption">
-              <span class="font-mono-meta text-[#f3c158]">Amuwo Odofin LG &amp; NCAC</span>
-              <h4 class="font-display text-2xl font-semibold mt-0.5">Secondary School Art Competition</h4>
-            </div>
-          </a>
-
-          <a href="events.html#ncf" class="group relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#181614] border border-black/10 block">
-            <img
-              src="Art instructor for NCF summer camp/1.jpg"
-              alt="Children holding nature paintings at NCF Summer Camp"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-              loading="lazy"
-            />
-            <div class="artwork-caption">
-              <span class="font-mono-meta text-[#f3c158]">Conservation Through Art</span>
-              <h4 class="font-display text-2xl font-semibold mt-0.5">NCF Summer Camp</h4>
-            </div>
-          </a>
+        <p class="mt-6 text-slate-700 text-sm md:text-base italic">
+          We are grateful to every teacher who shared their voice and vision.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Get Involved -->
+  <section id="get-involved" class="py-16 overlay-bg text-center">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-3xl text-indigo-700 font-bold heading-splash">Get Involved</h2>
+      <p class="mt-4 text-slate-700">Join us in empowering lives through art. You can support in various ways:</p>
+      <div class="mt-8 grid gap-8 md:grid-cols-3">
+        <div class="p-6 bg-white rounded-lg shadow paint-hover">
+          <h3 class="text-xl font-bold text-orange-600" style="font-family:'Playfair Display',serif;">Volunteer</h3>
+          <p class="text-slate-600">Help at workshops, exhibitions, and outreach programs.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow paint-hover">
+          <h3 class="text-xl font-bold text-green-600" style="font-family:'Playfair Display',serif;">Partner</h3>
+          <p class="text-slate-600">Collaborate as a school, cultural body, or sponsor to expand our reach.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow paint-hover">
+          <h3 class="text-xl font-bold text-indigo-700" style="font-family:'Playfair Display',serif;">Donate</h3>
+          <p class="text-slate-600">Support our work via bank transfer (no online processor).</p>
+          <button onclick="document.getElementById('donateModal').classList.remove('hidden')" class="mt-4 px-4 py-2 bg-yellow-400 text-black font-semibold rounded-lg">View Bank Details</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================
-       GET INVOLVED (VOLUNTEER · PARTNER · DONATE)
-       ==================================================================== -->
-  <section id="get-involved" class="dark-section py-24 sm:py-32 relative overflow-hidden">
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f3c158]/40 to-transparent"></div>
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="text-center max-w-2xl mx-auto" data-reveal>
-        <span class="eyebrow eyebrow--gold">Join the Movement</span>
-        <h2 class="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white">
-          Help put a brush in a young artist's hand.
-        </h2>
-        <p class="mt-4 text-[#b8afa2]">
-          Every exhibition, art supply kit, and community workshop is made possible by volunteers, partners, and generous supporters like you.
+  <!-- Contact -->
+<section id="contact" class="py-16 overlay-bg text-center">
+  <div class="max-w-4xl mx-auto px-4">
+    <h2 class="text-3xl text-orange-600 font-bold heading-splash">Contact & Connect</h2>
+    <p class="mt-4 text-slate-700">We'd love to hear from you or collaborate on creative projects.</p>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-8 text-left">
+      <!-- Contact Info -->
+      <div class="bg-white/90 rounded-xl shadow p-6">
+        <h3 class="font-display text-xl text-indigo-700 font-bold mb-2">Culture Art Centre</h3>
+        <p class="text-slate-700 leading-relaxed">
+          22 Road, K Close, Block 2, Flat 14, FESTAC Town, Lagos, Nigeria
+        </p>
+        <p class="mt-3"><strong>Email:</strong>
+          <a href="mailto:culturearta@gmail.com" class="text-indigo-700 underline">culturearta@gmail.com</a>
         </p>
       </div>
 
-      <div class="mt-14 grid md:grid-cols-3 gap-6">
-        <!-- Volunteer -->
-        <div class="rounded-3xl bg-[#1a1815] border border-white/10 p-8 sm:p-9 flex flex-col justify-between hover:border-[#f3c158]/40 transition" data-reveal>
-          <div>
-            <span class="font-mono-meta text-[#f3c158]">01 / Give Time</span>
-            <h3 class="mt-4 font-display text-3xl font-semibold text-white">Volunteer</h3>
-            <p class="mt-3 text-sm sm:text-base text-[#b8afa2] leading-relaxed">
-              Lend your skills as an artist, educator, photographer, or organizer at our workshops, summer camps, and community outreach sessions.
-            </p>
-          </div>
-          <div class="mt-8">
-            <button type="button" data-open-modal="inquireModal" data-modal-topic="Volunteering" class="btn btn-outline-light w-full">
-              Offer to Volunteer
-            </button>
-          </div>
-        </div>
-
-        <!-- Partner -->
-        <div class="rounded-3xl bg-[#1a1815] border border-white/10 p-8 sm:p-9 flex flex-col justify-between hover:border-[#f3c158]/40 transition" data-reveal data-reveal-delay="100">
-          <div>
-            <span class="font-mono-meta text-[#7fe0b6]">02 / Collaborate</span>
-            <h3 class="mt-4 font-display text-3xl font-semibold text-white">Partner With Us</h3>
-            <p class="mt-3 text-sm sm:text-base text-[#b8afa2] leading-relaxed">
-              Schools, NGOs, museums, and corporate sponsors—collaborate with us to co-host exhibitions, competitions, and youth fellowships.
-            </p>
-          </div>
-          <div class="mt-8">
-            <button type="button" data-open-modal="inquireModal" data-modal-topic="Partnership &amp; Sponsorship" class="btn btn-outline-light w-full">
-              Propose a Partnership
-            </button>
-          </div>
-        </div>
-
-        <!-- Donate (Highlighted) -->
-        <div class="rounded-3xl bg-gradient-to-br from-[#2a2115] via-[#1d1812] to-[#151310] border border-[#f3c158]/45 p-8 sm:p-9 flex flex-col justify-between shadow-2xl" data-reveal data-reveal-delay="200">
-          <div>
-            <span class="font-mono-meta text-[#f3c158]">03 / Direct Support</span>
-            <h3 class="mt-4 font-display text-3xl font-semibold text-white">Donate</h3>
-            <p class="mt-3 text-sm sm:text-base text-[#d8d0c4] leading-relaxed">
-              100% direct bank transfer to Culture Art Academy (GTBank) with zero third-party platform fees—directly funding art materials and outreach.
-            </p>
-          </div>
-          <div class="mt-8">
-            <button type="button" data-open-modal="donateModal" class="btn btn-primary w-full">
-              View Bank Transfer Details
-            </button>
-          </div>
-        </div>
+      <!-- Social Media -->
+      <div class="bg-white/90 rounded-xl shadow p-6">
+        <h3 class="font-display text-xl text-green-700 font-bold mb-2">Follow Us</h3>
+        <ul class="space-y-2 text-slate-700">
+          <li><strong>Instagram:</strong>
+            <a href="https://instagram.com/cultureartacademy" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline">@cultureartacademy</a>
+          </li>
+          <li><strong>Facebook:</strong>
+            <a href="https://www.facebook.com/share/1MZzyyf37M/" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline">Culture Art Academy</a>
+          </li>
+          <li><strong>Twitter:</strong>
+            <a href="https://twitter.com/CultureArtAcad1" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline">@CultureArtAcad1</a>
+          </li>
+        </ul>
       </div>
     </div>
-  </section>
 
-  <!-- ====================================================================
-       VISIT & CONNECT
-       ==================================================================== -->
-  <section id="contact" class="py-24 sm:py-32">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
+    <p class="mt-8 text-sm text-slate-600 italic">
+      Stay inspired - creativity connects us all.
+    </p>
+  </div>
+</section>
 
-        <div class="lg:col-span-5" data-reveal>
-          <span class="eyebrow">Visit &amp; Connect</span>
-          <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#181614] leading-tight">
-            Let’s create something meaningful together.
-          </h2>
-          <p class="mt-4 text-[#524c44]">
-            Whether you’re enrolling a child for Summer Art Camp, curating a show, or supporting Hope 4 Art Foundation, we’d love to hear from you.
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <button type="button" data-open-modal="inquireModal" data-modal-topic="General Inquiry" class="btn btn-dark">Send a Message</button>
-            <button
-              type="button"
-              data-copy="culturearta@gmail.com"
-              data-copy-msg="Email address copied: culturearta@gmail.com"
-              class="btn btn-outline-dark"
-            >
-              Copy Email
-            </button>
-          </div>
-        </div>
 
-        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6" data-reveal data-reveal-delay="100">
-          <!-- Studio Address Card -->
-          <div class="editorial-card p-7 sm:p-8 flex flex-col justify-between">
-            <div>
-              <span class="font-mono-meta text-[#a83b19]">Studio &amp; Gallery</span>
-              <h3 class="mt-2 font-display text-2xl font-semibold text-[#181614]">Culture Art Centre</h3>
-              <p class="mt-3 text-sm sm:text-base text-[#524c44] leading-relaxed">
-                22 Road, K Close, Block 2, Flat 14,<br />
-                FESTAC Town, Lagos, Nigeria
-              </p>
-              <p class="mt-4 text-sm">
-                <span class="text-[#5f584e]">Email:</span>
-                <a href="mailto:culturearta@gmail.com" class="font-semibold text-[#1f3b63] underline underline-offset-4 ml-1">culturearta@gmail.com</a>
-              </p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-black/10">
-              <a
-                href="https://maps.google.com/?q=22+Road,+K+Close,+FESTAC+Town,+Lagos,+Nigeria"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 text-sm font-semibold text-[#181614] hover:text-[#a83b19] transition"
-              >
-                <span>Open in Google Maps</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Social Channels Card -->
-          <div class="editorial-card p-7 sm:p-8 flex flex-col justify-between">
-            <div>
-              <span class="font-mono-meta text-[#196b4b]">Community Channels</span>
-              <h3 class="mt-2 font-display text-2xl font-semibold text-[#181614]">Follow Our Journey</h3>
-              <ul class="mt-4 space-y-3 text-sm">
-                <li>
-                  <a href="https://instagram.com/cultureartacademy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-[#faf7f2] hover:bg-[#f2ebe0] transition">
-                    <span class="font-semibold text-[#181614]">Instagram</span>
-                    <span class="text-[#524c44]">@cultureartacademy &nearr;</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.facebook.com/share/1MZzyyf37M/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-[#faf7f2] hover:bg-[#f2ebe0] transition">
-                    <span class="font-semibold text-[#181614]">Facebook</span>
-                    <span class="text-[#524c44]">Culture Art Academy &nearr;</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://twitter.com/CultureArtAcad1" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-[#faf7f2] hover:bg-[#f2ebe0] transition">
-                    <span class="font-semibold text-[#181614]">X / Twitter</span>
-                    <span class="text-[#524c44]">@CultureArtAcad1 &nearr;</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-  </main>
-
-  <!-- ====================================================================
-       EDITORIAL FOOTER
-       ==================================================================== -->
-  <footer class="dark-section border-t border-white/10 py-12">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <img src="LOGO.jpg" alt="Culture Art Academy" class="h-10 w-10 rounded-full object-cover ring-1 ring-white/25" />
-        <div>
-          <p class="font-display text-xl font-semibold text-white">Culture Art Academy</p>
-          <p class="text-xs text-[#a69d90]">Stay inspired — creativity connects us all.</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-[#b8afa2]">
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="events.html" class="hover:text-white transition">Events &amp; Archive</a>
-        <a href="#programs" class="hover:text-white transition">Programs</a>
-        <button type="button" data-open-modal="donateModal" class="hover:text-[#f3c158] transition">Donate</button>
-      </div>
-
-      <p class="text-xs text-[#8e867b]">
-        &copy; <span data-current-year></span> Culture Art Academy, Lagos.
-      </p>
-    </div>
+  <!-- Footer -->
+  <footer class="py-6 text-center text-sm text-white bg-gradient-to-r from-indigo-700 via-orange-600 to-green-600">
+    <p>&copy; <span id="year"></span> Culture Art Academy, Lagos.</p>
   </footer>
 
-  <!-- ====================================================================
-       DONATE MODAL (DIRECT BANK TRANSFER)
-       ==================================================================== -->
-  <div id="donateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle" aria-hidden="true">
-    <div class="modal-panel p-7 sm:p-9 relative">
-      <button
-        type="button"
-        data-close-modal
-        class="absolute top-5 right-5 h-9 w-9 rounded-full bg-[#f2ebe0] hover:bg-[#e7ddd0] text-[#181614] flex items-center justify-center transition"
-        aria-label="Close donation dialog"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-
-      <span class="eyebrow">Direct Bank Transfer</span>
-      <h3 id="donateModalTitle" class="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#181614]">
-        Support Our Work
-      </h3>
-      <p class="mt-2 text-sm text-[#524c44]">
-        Your contribution directly funds art supplies, youth mentorship, and community outreach across Lagos.
+  <!-- Donate Modal (Bank transfers only) -->
+  <div id="donateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="bg-white rounded-lg p-8 max-w-md w-full text-center">
+      <h3 id="donateTitle" class="text-2xl font-bold mb-4" style="font-family:'Playfair Display',serif;">Support Our Work</h3>
+      <p class="text-slate-700">Send donations directly via bank transfer:</p>
+      <p class="mt-2 font-bold">Guarantee Trust Bank</p>
+      <p>Account Name: Culture Art Academy</p>
+      <p>Account Number: <span id="accountNumber">0254620208</span></p>
+      <button type="button" onclick="copyAccountNumber()" class="mt-4 px-4 py-2 bg-green-600 text-white rounded-lg">Copy Account Number</button>
+      <p class="mt-4 bg-yellow-100 border-l-4 border-yellow-500 text-slate-800 p-3 rounded">
+        <span class="inline-flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600 bounce-icon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2.94 6.34A2 2 0 014 6h12a2 2 0 011.06.34L10 11 2.94 6.34zM18 8.12l-7.44 4.96a2 2 0 01-2.12 0L1 8.12V14a2 2 0 002 2h14a2 2 0 002-2V8.12z"/>
+          </svg>
+          After your transfer, please send an email to
+          <a href="mailto:culturearta@gmail.com" class="text-indigo-600 font-semibold">culturearta@gmail.com</a>
+          to let us know you donated.
+        </span>
       </p>
-
-      <div class="mt-6 rounded-2xl bg-[#faf7f2] border border-black/10 p-5 space-y-3">
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-[#5f584e]">Bank</span>
-          <span class="font-semibold text-[#181614]">Guaranty Trust Bank (GTBank)</span>
-        </div>
-        <div class="flex items-center justify-between text-sm border-t border-black/5 pt-3">
-          <span class="text-[#5f584e]">Account Name</span>
-          <span class="font-semibold text-[#181614]">Culture Art Academy</span>
-        </div>
-        <div class="flex items-center justify-between border-t border-black/5 pt-3">
-          <span class="text-sm text-[#5f584e]">Account Number</span>
-          <span class="font-mono-meta text-base sm:text-lg font-bold tracking-wider text-[#181614]">0254620208</span>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        data-copy="0254620208"
-        data-copy-msg="GTBank account number 0254620208 copied!"
-        class="mt-5 btn btn-primary w-full"
-      >
-        Copy Account Number
-      </button>
-
-      <div class="mt-5 rounded-xl bg-[#f3c158]/18 border border-[#e29e1d]/35 p-4 text-xs sm:text-sm text-[#3d3528] leading-relaxed">
-        After completing your transfer, please notify us at
-        <a href="mailto:culturearta@gmail.com?subject=Donation%20Confirmation%20%E2%80%94%20Culture%20Art%20Academy" class="font-semibold text-[#1f3b63] underline">culturearta@gmail.com</a>
-        so we can personally acknowledge your generosity.
-      </div>
+      <button type="button" onclick="document.getElementById('donateModal').classList.add('hidden')" class="mt-4 px-4 py-2 bg-red-500 text-white rounded-lg">Close</button>
     </div>
   </div>
 
-  <!-- ====================================================================
-       INQUIRE / CONNECT MODAL
-       ==================================================================== -->
-  <div id="inquireModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inquireModalTitle" aria-hidden="true">
-    <div class="modal-panel p-7 sm:p-9 relative">
-      <button
-        type="button"
-        data-close-modal
-        class="absolute top-5 right-5 h-9 w-9 rounded-full bg-[#f2ebe0] hover:bg-[#e7ddd0] text-[#181614] flex items-center justify-center transition"
-        aria-label="Close inquiry dialog"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-
-      <span class="eyebrow">Connect With Us</span>
-      <h3 id="inquireModalTitle" class="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#181614]">
-        Start a Conversation
-      </h3>
-      <p class="mt-2 text-sm text-[#524c44]">
-        Fill in a quick note below to launch a pre-addressed email straight to <strong>culturearta@gmail.com</strong>.
-      </p>
-
-      <form id="inquiryForm" class="mt-6 space-y-4">
-        <div>
-          <label for="inquiryName" class="block text-xs font-semibold uppercase tracking-wider text-[#524c44] mb-1.5">Your Name</label>
-          <input
-            id="inquiryName"
-            type="text"
-            required
-            placeholder="e.g., Adaobi Okafor"
-            class="w-full rounded-xl border border-black/15 bg-[#faf7f2] px-4 py-3 text-sm text-[#181614] focus:border-[#e29e1d] focus:bg-white focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="inquiryTopic" class="block text-xs font-semibold uppercase tracking-wider text-[#524c44] mb-1.5">Topic</label>
-          <select
-            id="inquiryTopic"
-            class="w-full rounded-xl border border-black/15 bg-[#faf7f2] px-4 py-3 text-sm text-[#181614] focus:border-[#e29e1d] focus:bg-white focus:outline-none"
-          >
-            <option value="General Inquiry">General Inquiry</option>
-            <option value="Art Residency Programme">Art Residency Programme</option>
-            <option value="Summer Art Camp Registration">Summer Art Camp Registration</option>
-            <option value="Volunteering">Volunteering</option>
-            <option value="Partnership & Sponsorship">Partnership &amp; Sponsorship</option>
-            <option value="Artwork Acquisition / Exhibition">Artwork Acquisition / Exhibition</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="inquiryNote" class="block text-xs font-semibold uppercase tracking-wider text-[#524c44] mb-1.5">Message</label>
-          <textarea
-            id="inquiryNote"
-            rows="3"
-            required
-            placeholder="Tell us how you'd like to collaborate or participate..."
-            class="w-full rounded-xl border border-black/15 bg-[#faf7f2] px-4 py-3 text-sm text-[#181614] focus:border-[#e29e1d] focus:bg-white focus:outline-none"
-          ></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-dark w-full">Compose Email to Culture Art Academy</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ====================================================================
-       MUSEUM LIGHTBOX
-       ==================================================================== -->
-  <div id="museumLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
-    <div class="flex items-center justify-between gap-4 text-white">
-      <div>
-        <span id="lightboxCollection" class="font-mono-meta text-[#f3c158] block">Studio Artwork</span>
-        <h3 id="lightboxTitle" class="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">Artwork Preview</h3>
-      </div>
-      <div class="flex items-center gap-4">
-        <span id="lightboxCounter" class="font-mono-meta text-[#b8afa2]">01 / 06</span>
-        <button
-          id="lightboxClose"
-          type="button"
-          class="h-10 w-10 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
-          aria-label="Close gallery viewer"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="lightbox-stage">
-      <button id="lightboxPrev" type="button" class="lightbox-nav-btn left-2 sm:left-4" aria-label="Previous image">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <img id="lightboxImage" src="" alt="" class="lightbox-img" />
-      <button id="lightboxNext" type="button" class="lightbox-nav-btn right-2 sm:right-4" aria-label="Next image">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-    </div>
-
-    <div class="text-center font-mono-meta text-[#8e867b]">
-      Use &larr; &rarr; arrow keys or swipe · Press ESC to close
-    </div>
-  </div>
-
-  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function copyAccountNumber() {
+      const accountNumber = document.getElementById('accountNumber').textContent;
+      navigator.clipboard.writeText(accountNumber);
+      alert('Account number copied to clipboard!');
+    }
+  </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
